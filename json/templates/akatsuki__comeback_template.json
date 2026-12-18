@@ -1,0 +1,433 @@
+{
+  "serverName": "Akatsuki #comeback",
+  "settings": {
+    "auto_role": {
+      "enabled": true,
+      "default_role_key": "default_membre",
+      "description": "Attribué automatiquement aux nouveaux membres dès leur arrivée."
+    },
+    "welcome_channel": "1529948652267638844",
+    "leave_channel": "1529948653341642964",
+    "sanction_panel": "1529948669338718278",
+    "log_moderation": "1529948673956384929",
+    "log_messages": "1529948675114270770",
+    "log_serveur": "1529948676502589681",
+    "log_membres": "1529948677685248171",
+    "log_access": "1529948678696210583",
+    "log_vocal": "1529948679862223038"
+  },
+  "roles": [
+    {
+      "key": "_",
+      "name": "⚡",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____fondateur",
+      "name": "👑 | Fondateur",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_CHANNELS",
+        "MANAGE_GUILD",
+        "VIEW_AUDIT_LOG",
+        "MANAGE_MESSAGES",
+        "MANAGE_NICKNAMES",
+        "MANAGE_ROLES",
+        "MANAGE_WEBHOOKS",
+        "MANAGE_EVENTS",
+        "MODERATE_MEMBERS"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____co_fondateur",
+      "name": "🔱 | Co-Fondateur",
+      "color": "#00E5FF",
+      "hoist": true,
+      "permissions": [
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_CHANNELS",
+        "MANAGE_GUILD",
+        "VIEW_AUDIT_LOG",
+        "MANAGE_MESSAGES",
+        "MANAGE_ROLES",
+        "MODERATE_MEMBERS"
+      ],
+      "description": ""
+    },
+    {
+      "key": "______administrateur",
+      "name": "🛡️ | Administrateur",
+      "color": "#00B4D8",
+      "hoist": true,
+      "permissions": [
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_CHANNELS",
+        "MANAGE_GUILD",
+        "VIEW_AUDIT_LOG",
+        "MANAGE_ROLES"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____moderateur",
+      "name": "⚔️ | Modérateur",
+      "color": "#0077B6",
+      "hoist": true,
+      "permissions": [
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_MESSAGES",
+        "MUTE_MEMBERS",
+        "MOVE_MEMBERS"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____acces_logs",
+      "name": "📂 | Accès Logs",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_AUDIT_LOG"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____acces_recrutement",
+      "name": "🤝 | Accès Recrutement",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____support_staff",
+      "name": "🎫 | Support Staff",
+      "color": "#4A5D78",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL"
+      ],
+      "description": ""
+    },
+    {
+      "key": "____membre_vip",
+      "name": "⭐ | Membre VIP",
+      "color": "#FFD700",
+      "hoist": true,
+      "permissions": [
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "USE_EXTERNAL_EMOJIS"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____membre",
+      "name": "👤 | Membre",
+      "color": "#B0BAC9",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": ""
+    },
+    {
+      "key": "_____acces_lien",
+      "name": "🔗 | Accès Lien",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "USE_EXTERNAL_EMOJIS",
+        "USE_EXTERNAL_STICKERS"
+      ],
+      "description": ""
+    },
+    {
+      "key": "bot",
+      "name": "Bot",
+      "color": "#F9FDFF",
+      "hoist": false,
+      "permissions": [],
+      "description": ""
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": ""
+    }
+  ],
+  "categories": [
+    {
+      "name": "📌・INFORMATIONS",
+      "channels": [
+        {
+          "name": "📢・annonces",
+          "type": "announcement",
+          "description": "Annonces officielles du serveur privé.",
+          "readonly_for_everyone": true
+        },
+        {
+          "name": "📜・règlement",
+          "type": "text",
+          "description": "Règlement intérieur et consignes.",
+          "readonly_for_everyone": true
+        },
+        {
+          "name": "👋・bienvenue",
+          "type": "text",
+          "description": "[behavior:welcome_channel] | Accueil automatique des nouveaux membres.",
+          "readonly_for_everyone": true
+        },
+        {
+          "name": "🚪・au-revoir",
+          "type": "text",
+          "description": "[behavior:leave_channel] | Notifications de départ.",
+          "readonly_for_everyone": true
+        }
+      ]
+    },
+    {
+      "name": "💬・ESPACE PRINCIPAL",
+      "channels": [
+        {
+          "name": "💬・général",
+          "type": "text",
+          "description": "Discussion générale entre les membres."
+        },
+        {
+          "name": "🖼️・médias",
+          "type": "text",
+          "description": "Partage de photos, images et vidéos."
+        },
+        {
+          "name": "🔗・liens-partages",
+          "type": "text",
+          "description": "Salon autorisé pour le partage de liens et réseaux.",
+          "allow_links_for_everyone": true
+        }
+      ]
+    },
+    {
+      "name": "🎫・SUPPORT & RECRUTEMENT",
+      "channels": [
+        {
+          "name": "🎫・support-tickets",
+          "type": "text",
+          "description": "Ouverture des tickets d'assistance."
+        },
+        {
+          "name": "➕・créer-vocal",
+          "type": "voice",
+          "permissions_override": {
+            "everyone": [
+              "VIEW_CHANNEL",
+              true
+            ]
+          }
+        },
+        {
+          "name": "🤝・avis-recrutement",
+          "type": "text",
+          "description": "[behavior:recruitment_channel] | Salon central d'avis et délibérations sur les candidatures."
+        },
+        {
+          "name": "👑・vocal-fondateur",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "⚡",
+      "channels": [
+        {
+          "name": "𝒞𝓇𝒾𝒸𝓈",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "🔒・ESPACE GESTION & MODÉRATION",
+      "channels": [
+        {
+          "name": "💬・chat-staff",
+          "type": "text",
+          "description": "Discussion privée de l'équipe de modération."
+        },
+        {
+          "name": "⚖️・panneau-sanctions",
+          "type": "text",
+          "description": "[behavior:sanction_panel] | Panneau d'administration et d'application des sanctions.",
+          "readonly_for_everyone": true
+        },
+        {
+          "name": "💻・commandes-admin",
+          "type": "text",
+          "description": "Exécution des commandes de gestion et configuration du bot."
+        }
+      ],
+      "permissions_override": {
+        "______administrateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "_____fondateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "_____moderateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "_____support_staff": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "_____acces_recrutement": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "everyone": [
+          "VIEW_CHANNEL",
+          false
+        ]
+      }
+    },
+    {
+      "name": "👑 | Fondateur",
+      "channels": [
+        {
+          "name": "𝒞𝓇𝒾𝒸𝓈",
+          "type": "voice"
+        },
+        {
+          "name": "ᴀᴘ | ʀʏᴢᴇ",
+          "type": "voice"
+        },
+        {
+          "name": "AP | ZERTOX",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "📊・LOGS & TRAÇABILITÉ",
+      "channels": [
+        {
+          "name": "🛠️・logs-modération",
+          "type": "text",
+          "description": "[behavior:log_moderation] | Historique des sanctions, expulsés, bannis et avertissements."
+        },
+        {
+          "name": "📝・logs-messages",
+          "type": "text",
+          "description": "[behavior:log_messages] | Historique des messages édités et supprimés."
+        },
+        {
+          "name": "⚙️・logs-serveur",
+          "type": "text",
+          "description": "[behavior:log_serveur] | Journal d'audit des rôles, salons, emojis et webhooks."
+        },
+        {
+          "name": "👤・logs-membres",
+          "type": "text",
+          "description": "[behavior:log_membres] | Suivi des profils, surnoms et rôles membres."
+        },
+        {
+          "name": "🚪・logs-accès",
+          "type": "text",
+          "description": "[behavior:log_access] | Journal d'arrivées, départs et invitations du serveur."
+        },
+        {
+          "name": "🎙️・logs-vocal",
+          "type": "text",
+          "description": "[behavior:log_vocal] | Suivi des mouvements et connexions vocales."
+        }
+      ],
+      "permissions_override": {
+        "______administrateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "_____fondateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "_____acces_logs": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "everyone": [
+          "VIEW_CHANNEL",
+          false
+        ]
+      }
+    },
+    {
+      "name": "⭐・VIP",
+      "channels": [],
+      "permissions_override": {
+        "____membre_vip": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "everyone": [
+          "VIEW_CHANNEL",
+          false
+        ]
+      }
+    },
+    {
+      "name": "💬 SANS CATÉGORIE",
+      "channels": [
+        {
+          "name": "rules",
+          "type": "text",
+          "readonly_for_everyone": true
+        },
+        {
+          "name": "moderator-only",
+          "type": "text",
+          "permissions_override": {
+            "everyone": [
+              "VIEW_CHANNEL",
+              false
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

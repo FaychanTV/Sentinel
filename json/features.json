@@ -1,0 +1,31 @@
+{
+  "system": {
+    "antiCrash": true,
+    "events": true,
+    "commands": true,
+    "prefixCommands": true
+  },
+  "database": {
+    "mysql": true,
+    "sqlite": true,
+    "subscriptionsDb": true
+  },
+  "network": {
+    "networkWatcher": true,
+    "internetCheck": true
+  },
+  "jobs": {
+    "designerApply": true,
+    "statChannelsCron": true,
+    "subscriptionCron": true
+  },
+  "server": {
+    "webhookServer": true,
+    "dashboardApi": true
+  },
+  "features": {
+    "honeypot": true,
+    "tickets": true,
+    "xp": true
+  }
+}

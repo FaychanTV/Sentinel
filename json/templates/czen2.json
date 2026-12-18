@@ -1,0 +1,477 @@
+{
+  "serverName": "czen",
+  "roles": [
+    {
+      "key": "admin",
+      "name": "Admin",
+      "color": "#000000",
+      "hoist": true,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Rôle d'administration globale du serveur"
+    },
+    {
+      "key": "modo",
+      "name": "Modérateur",
+      "color": "#1ABC9C",
+      "hoist": true,
+      "permissions": [
+        "CREATE_INSTANT_INVITE",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_CHANNELS",
+        "ADD_REACTIONS",
+        "STREAM",
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "MANAGE_MESSAGES",
+        "EMBED_LINKS",
+        "READ_MESSAGE_HISTORY",
+        "MENTION_EVERYONE",
+        "USE_EXTERNAL_EMOJIS",
+        "CONNECT",
+        "SPEAK",
+        "MUTE_MEMBERS",
+        "DEAFEN_MEMBERS",
+        "MOVE_MEMBERS",
+        "USE_VAD",
+        "CHANGE_NICKNAME",
+        "MANAGE_ROLES",
+        "MANAGE_WEBHOOKS",
+        "MANAGE_GUILD_EXPRESSIONS",
+        "MANAGE_EVENTS",
+        "MANAGE_THREADS",
+        "CREATE_PUBLIC_THREADS",
+        "CREATE_PRIVATE_THREADS",
+        "SEND_MESSAGES_IN_THREADS",
+        "MODERATE_MEMBERS",
+        "CREATE_GUILD_EXPRESSIONS",
+        "CREATE_EVENTS",
+        "SET_VOICE_CHANNEL_STATUS",
+        "SEND_POLLS",
+        "PIN_MESSAGES",
+        "BYPASS_SLOWMODE"
+      ],
+      "description": "Rôle de modération du serveur"
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "CREATE_INSTANT_INVITE",
+        "ADD_REACTIONS",
+        "STREAM",
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "MENTION_EVERYONE",
+        "USE_EXTERNAL_EMOJIS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "CHANGE_NICKNAME",
+        "USE_APPLICATION_COMMANDS",
+        "REQUEST_TO_SPEAK",
+        "CREATE_PUBLIC_THREADS",
+        "CREATE_PRIVATE_THREADS",
+        "USE_EXTERNAL_STICKERS",
+        "SEND_MESSAGES_IN_THREADS",
+        "USE_EMBEDDED_ACTIVITIES",
+        "USE_SOUNDBOARD",
+        "CREATE_GUILD_EXPRESSIONS",
+        "CREATE_EVENTS",
+        "USE_EXTERNAL_SOUNDS",
+        "SEND_VOICE_MESSAGES",
+        "SET_VOICE_CHANNEL_STATUS",
+        "SEND_POLLS",
+        "USE_EXTERNAL_APPS"
+      ],
+      "description": "Rôle par défaut pour tous les membres"
+    }
+  ],
+  "categories": [
+    {
+      "name": "📌 ACCUEIL & INFORMATIONS",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "👋bienvenue",
+          "type": "text",
+          "behavior": "welcome_channel",
+          "description": "Salon pour accueillir les nouveaux arrivants",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "✈️départs",
+          "type": "text",
+          "behavior": "leave_channel",
+          "description": "Salon affichant les départs des membres",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "📩recrutement",
+          "type": "text",
+          "behavior": "recruitment_channel",
+          "description": "Formulaire ou demandes de recrutement",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        }
+      ]
+    },
+    {
+      "name": "💬 SALONS TEXTUELS",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "💬général",
+          "type": "text",
+          "behavior": null,
+          "description": "Espace de discussion générale",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        },
+        {
+          "name": "🐈animaux",
+          "type": "text",
+          "behavior": null,
+          "description": "Partagez les photos de vos animaux",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        },
+        {
+          "name": "🎶musique",
+          "type": "text",
+          "behavior": null,
+          "description": "Partagez et écoutez de la musique",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        },
+        {
+          "name": "📷clip",
+          "type": "text",
+          "behavior": null,
+          "description": "Partagez vos meilleurs clips vidéo",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        },
+        {
+          "name": "🖼️photo",
+          "type": "text",
+          "behavior": null,
+          "description": "Galerie photo de la communauté",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        },
+        {
+          "name": "🎫ticket",
+          "type": "text",
+          "behavior": null,
+          "description": "Salon pour ouvrir un ticket auprès du staff",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        }
+      ]
+    },
+    {
+      "name": "🎮 GAMING",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "🔎recherche-joueurs",
+          "type": "text",
+          "behavior": null,
+          "description": "Trouvez des coéquipiers pour vos jeux",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🕹️proposition-de-jeux",
+          "type": "text",
+          "behavior": null,
+          "description": "Proposez de nouveaux jeux à la communauté",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        }
+      ]
+    },
+    {
+      "name": "🔊 SALONS VOCAUX",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "➕ Créer un vocal",
+          "type": "voice",
+          "behavior": "create_vocale",
+          "description": "Rejoignez pour créer un salon vocal personnalisé",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🔊 Général",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal principal",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true
+        },
+        {
+          "name": "🍿 Attente move",
+          "type": "voice",
+          "behavior": null,
+          "description": "En attente d'un déplacement par un modérateur",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "👑 VIP",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal réservé aux membres VIP",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "VIEW_CHANNEL"
+              ]
+            }
+          },
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "😴 Zzz",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon AFK",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        }
+      ]
+    },
+    {
+      "name": "🎮 VOCAL JEUX",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "🎮 Catégorie Jeux",
+          "type": "voice",
+          "behavior": "role_category_voice",
+          "description": "Salon dynamique basé sur les rôles de jeux",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "Valorant 1",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal dédié à Valorant",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "Valorant 2",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal secondaire Valorant",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "Overwatch",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal Overwatch",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "Rocket League",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal Rocket League",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "Fortnite",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal Fortnite",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "Autres jeux",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal pour tout autre jeu",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        }
+      ]
+    },
+    {
+      "name": "👥 ÉQUIPE",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "🥈 Duo 1",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal limité à 2 personnes",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🥈 Duo 2",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal limité à 2 personnes",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🥉 Trio 1",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal limité à 3 personnes",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🥉 Trio 2",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal limité à 3 personnes",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🎖️ Quatuor 1",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal limité à 4 personnes",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🎖️ Quatuor 2",
+          "type": "voice",
+          "behavior": null,
+          "description": "Salon vocal limité à 4 personnes",
+          "permissions_override": {},
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false
+        }
+      ]
+    },
+    {
+      "name": "🛡️ ADMINISTRATION & LOGS",
+      "permissions_override": {
+        "everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        }
+      },
+      "channels": [
+        {
+          "name": "⚖️sanctions",
+          "type": "text",
+          "behavior": "sanction_panel",
+          "description": "Panneau de gestion des sanctions",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🛡️log-moderation",
+          "type": "text",
+          "behavior": "log_moderation",
+          "description": "Historique des actions de modération",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "💬log-messages",
+          "type": "text",
+          "behavior": "log_messages",
+          "description": "Historique de suppression et modification des messages",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "⚙️log-serveur",
+          "type": "text",
+          "behavior": "log_serveur",
+          "description": "Historique des modifications apportées au serveur",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "👤log-membres",
+          "type": "text",
+          "behavior": "log_membres",
+          "description": "Historique des modifications de profils et rôles des membres",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🔑log-access",
+          "type": "text",
+          "behavior": "log_access",
+          "description": "Historique des accès et des invitations utilisées",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        },
+        {
+          "name": "🎙️log-vocal",
+          "type": "text",
+          "behavior": "log_vocal",
+          "description": "Historique des connexions et déconnexions vocales",
+          "permissions_override": {},
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false
+        }
+      ]
+    }
+  ]
+}

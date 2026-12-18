@@ -1,0 +1,375 @@
+{
+  "serverName": "All the Mods 10 — Complete the Star",
+  "commandes_aide": "```\nCommandes serveur Sentinel :\n- /help        : Affiche l'aide et la liste des commandes.\n- /template    : Gère la sauvegarde et la reconstruction du serveur.\n- /ticket      : Affiche le panneau d'ouverture de tickets de support.\n- /ticketconfig: Configure les catégories et options de tickets.\n- /botconfig   : Configuration avancée (logs, sanctions, autorôles).\n```",
+  "settings": {
+    "auto_role": {
+      "enabled": true,
+      "default_role_key": "joueur",
+      "description": "Rôle attribué automatiquement aux nouveaux joueurs à leur arrivée."
+    }
+  },
+  "roles": [
+    {
+      "key": "fondateur",
+      "name": "👑 | Fondateur",
+      "color": "#FF5555",
+      "hoist": true,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Créateur et propriétaire légitime du serveur Minecraft."
+    },
+    {
+      "key": "developpeur",
+      "name": "⚙️ | Développeur",
+      "color": "#55FFFF",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_GUILD",
+        "MANAGE_CHANNELS",
+        "MANAGE_ROLES",
+        "MANAGE_WEBHOOKS",
+        "VIEW_AUDIT_LOG"
+      ],
+      "description": "Gestion des plugins, serveurs et bots."
+    },
+    {
+      "key": "admin",
+      "name": "🛡️ | Administrateur",
+      "color": "#FFAA00",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_GUILD",
+        "MANAGE_ROLES",
+        "MANAGE_CHANNELS",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_MESSAGES",
+        "VIEW_AUDIT_LOG",
+        "MODERATE_MEMBERS"
+      ],
+      "description": "Supervision globale du serveur et de l'équipe de modération."
+    },
+    {
+      "key": "moderateur",
+      "name": "⚔️ | Modérateur",
+      "color": "#55FF55",
+      "hoist": true,
+      "permissions": [
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_MESSAGES",
+        "MODERATE_MEMBERS",
+        "MUTE_MEMBERS",
+        "DEAFEN_MEMBERS",
+        "MOVE_MEMBERS"
+      ],
+      "description": "Maintien de l'ordre en jeu et sur Discord, sanctions des infractions."
+    },
+    {
+      "key": "guide",
+      "name": "🔨 | Guide / Helper",
+      "color": "#00AA00",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_MESSAGES",
+        "MODERATE_MEMBERS",
+        "MUTE_MEMBERS"
+      ],
+      "description": "Aide et assistance aux joueurs débutants."
+    },
+    {
+      "key": "builder",
+      "name": "🏗️ | Builder",
+      "color": "#AA00AA",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES"
+      ],
+      "description": "Membre de l'équipe de construction et décoration."
+    },
+    {
+      "key": "vip",
+      "name": "💎 | VIP",
+      "color": "#FF55FF",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "USE_EXTERNAL_EMOJIS",
+        "USE_EXTERNAL_STICKERS",
+        "CHANGE_NICKNAME"
+      ],
+      "description": "Donateur et supporter du serveur."
+    },
+    {
+      "key": "joueur",
+      "name": "⛏️ | Joueur",
+      "color": "#AAAAAA",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "ADD_REACTIONS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD"
+      ],
+      "description": "Membre et joueur actif du serveur."
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD"
+      ],
+      "description": "Permissions par défaut."
+    }
+  ],
+  "categories": [
+    {
+      "name": "📢・INFORMATIONS",
+      "channels": [
+        {
+          "name": "📌・règlement",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Règles générales du serveur Discord et du serveur Minecraft."
+        },
+        {
+          "name": "📢・annonces",
+          "type": "announcement",
+          "readonly_for_everyone": true,
+          "description": "Annonces officielles, patchs, évènements et maintenances."
+        },
+        {
+          "name": "🌐・ip-et-infos",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Adresse IP, version de jeu, liens de vote et boutique."
+        },
+        {
+          "name": "📊・status-serveur",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Statut en temps réel du serveur Minecraft."
+        },
+        {
+          "name": "👋・bienvenue",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "behavior": "welcome_channel",
+          "description": "Messages d'accueil des nouveaux joueurs."
+        },
+        {
+          "name": "🚪・départs",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "behavior": "leave_channel",
+          "description": "Départs des membres."
+        }
+      ]
+    },
+    {
+      "name": "💬・COMMUNAUTÉ",
+      "channels": [
+        {
+          "name": "💬・général",
+          "type": "text",
+          "description": "Salon de discussion principal entre joueurs."
+        },
+        {
+          "name": "📷・screenshots-builds",
+          "type": "text",
+          "allow_links_for_everyone": true,
+          "description": "Partage de vos plus belles constructions et aventures en jeu."
+        },
+        {
+          "name": "🎬・clips-et-vidéos",
+          "type": "text",
+          "allow_links_for_everyone": true,
+          "description": "Partagez vos vidéos et meilleurs moments Minecraft."
+        },
+        {
+          "name": "⚙️・redstone-et-fermes",
+          "type": "text",
+          "allow_links_for_everyone": true,
+          "description": "Discussions autour des usines, systèmes redstone et automatisation."
+        },
+        {
+          "name": "💰・commerce-échanges",
+          "type": "text",
+          "description": "Achats, ventes, échanges d'items et minerais."
+        },
+        {
+          "name": "💡・suggestions",
+          "type": "text",
+          "description": "Proposez vos idées et améliorations pour le serveur."
+        },
+        {
+          "name": "🤖・commandes-bots",
+          "type": "text",
+          "description": "Salon réservé aux commandes de bots."
+        }
+      ]
+    },
+    {
+      "name": "⚔️・AVENTURE & GROUPES",
+      "channels": [
+        {
+          "name": "🚩・recrutement-factions",
+          "type": "text",
+          "description": "Recrutement de membres pour vos factions, guildes ou teams."
+        },
+        {
+          "name": "🤝・recherche-joueurs",
+          "type": "text",
+          "description": "Trouvez des coéquipiers pour miner, explorer ou combattre l'Ender Dragon."
+        },
+        {
+          "name": "🏆・classements-events",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Scores des saisons, tournois PvP et classements de factions."
+        }
+      ]
+    },
+    {
+      "name": "🎫・ASSISTANCE & BUGS",
+      "channels": [
+        {
+          "name": "🎫・support-tickets",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Ouvrez un ticket privé pour contacter le staff."
+        },
+        {
+          "name": "🐛・bugs-reports",
+          "type": "text",
+          "description": "Signalez un bug ou un souci rencontré sur le serveur."
+        },
+        {
+          "name": "🚨・signalement-triche",
+          "type": "text",
+          "description": "Signalez un joueur utilisant un cheat ou x-ray (avec captures ou vidéo)."
+        }
+      ]
+    },
+    {
+      "name": "🔊・SALONS VOCAUX",
+      "channels": [
+        {
+          "name": "➕・Créer salon vocal",
+          "type": "voice",
+          "behavior": "create_vocale",
+          "description": "Rejoignez ce salon pour générer votre propre canal vocal temporaire."
+        },
+        {
+          "name": "🔊・Vocal Communautaire",
+          "type": "voice"
+        },
+        {
+          "name": "⛏️・Session Minage",
+          "type": "voice"
+        },
+        {
+          "name": "⚔️・PvP & Faction",
+          "type": "voice"
+        },
+        {
+          "name": "💤・AFK",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "🛡️・ADMINISTRATION & LOGS",
+      "permissions_override": {
+        "everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        },
+        "guide": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY"
+          ]
+        },
+        "moderateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY"
+          ]
+        },
+        "admin": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY",
+            "MANAGE_CHANNELS"
+          ]
+        },
+        "fondateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY",
+            "MANAGE_CHANNELS"
+          ]
+        }
+      },
+      "channels": [
+        {
+          "name": "💬・staff-chat",
+          "type": "text",
+          "description": "Salon privé réservé aux membres de l'équipe."
+        },
+        {
+          "name": "🔨・staff-vocal",
+          "type": "voice",
+          "description": "Salon vocal réservé aux réunions de modération."
+        },
+        {
+          "name": "⚖️・panneau-sanctions",
+          "type": "text",
+          "behavior": "sanction_panel",
+          "description": "Panneau de gestion et suivi des sanctions de Sentinel."
+        },
+        {
+          "name": "📋・logs-modération",
+          "type": "text",
+          "behavior": "log_moderation",
+          "description": "Historique des kicks, bans, mutes et avertissements."
+        },
+        {
+          "name": "📝・logs-messages",
+          "type": "text",
+          "behavior": "log_messages",
+          "description": "Traces des messages supprimés et modifiés."
+        },
+        {
+          "name": "⚙️・logs-serveur",
+          "type": "text",
+          "behavior": "log_serveur",
+          "description": "Événements relatifs aux rôles, salons et modifications du serveur."
+        }
+      ]
+    }
+  ]
+}

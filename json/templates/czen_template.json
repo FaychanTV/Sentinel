@@ -1,0 +1,240 @@
+{
+  "serverName": "czen",
+  "settings": {
+    "welcome_channel": "1495759612253704346",
+    "music_channel": "1496156107599646720",
+    "leave_channel": "1495759612253704346"
+  },
+  "roles": [
+    {
+      "key": "modo",
+      "name": "modo",
+      "color": "#1ABC9C",
+      "hoist": true,
+      "permissions": [
+        "CREATE_INSTANT_INVITE",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_CHANNELS",
+        "ADD_REACTIONS",
+        "STREAM",
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "MANAGE_MESSAGES",
+        "EMBED_LINKS",
+        "READ_MESSAGE_HISTORY",
+        "MENTION_EVERYONE",
+        "USE_EXTERNAL_EMOJIS",
+        "CONNECT",
+        "SPEAK",
+        "MUTE_MEMBERS",
+        "DEAFEN_MEMBERS",
+        "MOVE_MEMBERS",
+        "USE_VAD",
+        "CHANGE_NICKNAME",
+        "MANAGE_ROLES",
+        "MANAGE_WEBHOOKS",
+        "MANAGE_GUILD_EXPRESSIONS",
+        "MANAGE_EVENTS",
+        "MANAGE_THREADS",
+        "CREATE_PUBLIC_THREADS",
+        "CREATE_PRIVATE_THREADS",
+        "SEND_MESSAGES_IN_THREADS",
+        "MODERATE_MEMBERS",
+        "CREATE_GUILD_EXPRESSIONS",
+        "CREATE_EVENTS",
+        "SET_VOICE_CHANNEL_STATUS",
+        "SEND_POLLS",
+        "PIN_MESSAGES",
+        "BYPASS_SLOWMODE"
+      ],
+      "description": ""
+    },
+    {
+      "key": "admin",
+      "name": "admiN",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": ""
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "CREATE_INSTANT_INVITE",
+        "ADD_REACTIONS",
+        "STREAM",
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "MENTION_EVERYONE",
+        "USE_EXTERNAL_EMOJIS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "CHANGE_NICKNAME",
+        "USE_APPLICATION_COMMANDS",
+        "REQUEST_TO_SPEAK",
+        "CREATE_PUBLIC_THREADS",
+        "CREATE_PRIVATE_THREADS",
+        "USE_EXTERNAL_STICKERS",
+        "SEND_MESSAGES_IN_THREADS",
+        "USE_EMBEDDED_ACTIVITIES",
+        "USE_SOUNDBOARD",
+        "CREATE_GUILD_EXPRESSIONS",
+        "CREATE_EVENTS",
+        "USE_EXTERNAL_SOUNDS",
+        "SEND_VOICE_MESSAGES",
+        "SET_VOICE_CHANNEL_STATUS",
+        "SEND_POLLS",
+        "USE_EXTERNAL_APPS"
+      ],
+      "description": ""
+    }
+  ],
+  "categories": [
+    {
+      "name": "Salons textuels",
+      "channels": [
+        {
+          "name": "général",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "gaming🎮",
+      "channels": [
+        {
+          "name": "recherche-joueurs",
+          "type": "text"
+        },
+        {
+          "name": "proposition-de-jeux🕹️",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "Salons vocaux",
+      "channels": [
+        {
+          "name": "Général",
+          "type": "voice"
+        },
+        {
+          "name": "🍿attente moove🍿",
+          "type": "voice"
+        },
+        {
+          "name": "VIP",
+          "type": "voice",
+          "permissions_override": {
+            "everyone": [
+              "VIEW_CHANNEL",
+              false
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "vocal jeux",
+      "channels": [
+        {
+          "name": "😴zzz😴",
+          "type": "text"
+        },
+        {
+          "name": "valorant",
+          "type": "voice"
+        },
+        {
+          "name": "valorant 2",
+          "type": "voice"
+        },
+        {
+          "name": "overwatch",
+          "type": "voice"
+        },
+        {
+          "name": "rocket league",
+          "type": "voice"
+        },
+        {
+          "name": "fornite",
+          "type": "voice"
+        },
+        {
+          "name": "autre jeux",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "équipe",
+      "channels": [
+        {
+          "name": "🥈duo🥈",
+          "type": "voice"
+        },
+        {
+          "name": "🥈duo🥈",
+          "type": "voice"
+        },
+        {
+          "name": "🥉trios🥉",
+          "type": "voice"
+        },
+        {
+          "name": "🥉trios🥉",
+          "type": "voice"
+        },
+        {
+          "name": "🎖️quatior🎖️",
+          "type": "voice"
+        },
+        {
+          "name": "🎖️quatior🎖️",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "name": "💬 SANS CATÉGORIE",
+      "channels": [
+        {
+          "name": "animaux🐈",
+          "type": "text"
+        },
+        {
+          "name": "musique🎶",
+          "type": "text"
+        },
+        {
+          "name": "🎫ticket",
+          "type": "text"
+        },
+        {
+          "name": "📷clip",
+          "type": "text"
+        },
+        {
+          "name": "photo",
+          "type": "text"
+        },
+        {
+          "name": "logs",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+================================================================================
+ETAT DES LIEUX COMPLET & CARTOGRAPHIE DE L'ARCHITECTURE - BOT SENTINEL
+================================================================================
+Date de génération : 03/09/2026
+Projet : Sentinel (Gayr's Umbra) - Bot Discord v14
+
+--------------------------------------------------------------------------------
+1. INSPECTION GENERALE DU PROJET & STRUCTURE DES DOSSIERS
+--------------------------------------------------------------------------------
+
+Le bot repose sur Node.js avec Discord.js v14. Il combine deux moteurs de base
+de données (MySQL/MariaDB via mysql2/promise et SQLite via better-sqlite3),
+un serveur Webhook Express (Sellauth) et un lecteur audio Lavalink v2.
+
+Arborescence du workspace :
+---------------------------
+sentinel/
+├── index.js                      # Point d'entrée principal & séquence bootstrap en 8 étapes
+├── deploy-commands.js            # Déploiement REST des commandes slash (local + global)
+├── updatePanels.js               # Script standalone pour mettre à jour les panels statiques
+├── gayrs_umbra.sql               # Dump SQL / schéma initial
+├── data/
+│   ├── subscriptions.db          # BDD SQLite des abonnements Sellauth
+│   └── lifetime_grants.json      # Sauvegarde JSON des accès à vie
+└── src/
+    ├── client.js                 # Initialisation de l'instance Discord.Client
+    ├── shared.js                 # Maps & Sets en mémoire partagés (anti-dépendances circulaires)
+    ├── config/index.js           # Lecture et centralisation des variables d'environnement .env
+    ├── data/                     # Couche de données (MySQL + SQLite)
+    │   ├── db.js                 # Pool MySQL, init de la DB et des tables
+    │   ├── subscriptionsDb.js    # Gestion SQLite (better-sqlite3) pour les abonnements
+    │   ├── tickets.db.js         # DAO des tickets dans MySQL
+    │   └── autoroles.db.js       # DAO des auto-rôles par jeu dans MySQL
+    ├── events/                   # Gestion des événements Discord
+    │   ├── index.js              # Enregistrement dynamique de tous les events de src/events/
+    │   ├── interactionCreate.js  # Dispatcher central des interactions + rate-limit anti-spam
+    │   ├── messageCreate.js      # Émulateur de slash-commands via préfixe texte
+    │   ├── ready.js              # Synchronisation globale au démarrage du bot
+    │   ├── voiceStateUpdate.js   # Gestion des salons vocaux temporaires & de rôle (429 lignes)
+    │   ├── antiNuke.js           # Surveillance des bans, kicks, salons, rôles, bots, liens
+    │   ├── guildMemberAdd.js     # Accueil avec rendu Canvas et attribution d'Auto-Role
+    │   └── logs/                 # Handlers pour les salons de logs du serveur
+    ├── handlers/                 # Routeurs d'interactions
+    │   ├── slashCommand.js       # Exécution des commandes slash & contrôle des permissions
+    │   ├── button.js             # Cascade if/else des customId de boutons
+    │   ├── selectMenu.js         # Cascade if/else des customId de menus déroulants
+    │   └── modal.js              # Cascade if/else des customId de formulaires modals
+    ├── commands/                 # Définitions et logique métier des commandes
+    │   ├── botconfig/            # Hub d'administration central (generators.js 49Ko, handlers.js 38Ko)
+    │   ├── tickets/              # Gestion complète des tickets (configPanel 47Ko, create, claim...)
+    │   ├── template/             # Moteur de templates JSON de serveur (loadHelper 32Ko)
+    │   ├── recrutement/          # Système de candidatures & gestion des grades
+    │   ├── general.js, moderation.js, permissions.js, buy.js, plan.js, etc.
+    ├── jobs/                     # Tâches planifiées et daemons d'arrière-plan
+    │   ├── designer-apply.job.js # Polling MySQL (30s) pour surveiller le site PHP (faychan.fr)
+    │   ├── statChannelsCron.js   # Mise à jour des salons compteurs vocaux
+    │   └── subscriptionCron.js   # Révocation des abonnements expirés (NON CHARGÉ dans index.js !)
+    ├── music/                    # Intégration Lavalink & player audio
+    ├── server/webhook.js         # API Express (port 3000) pour les webhooks Sellauth
+    └── utils/                    # Utilitaires (cache settings, permissions, canvas, etc.)
+
+--------------------------------------------------------------------------------
+2. SCHEMA DE FLUX D'UNE INTERACTION (DISPATCHING & PERSISTANCE)
+--------------------------------------------------------------------------------
+
+[ Discord Gateway ]
+        │
+        ▼
+[ src/events/interactionCreate.js ]
+        │
+        ├── Type : Bouton / Select / Modal ?
+        │     └── Anti-Spam RAM (Cooldown 1500 ms)
+        │           ├── Actif  --> Reply Ephemeral ("Veuillez patienter...")
+        │           └── Inactif -> Enregistrement timestamp RAM
+        │
+        ▼
+Aiguillage par type d'interaction :
+  ├── 1. isChatInputCommand()
+  │       └── src/handlers/slashCommand.js
+  │             ├── Vérification permission : utils/permissions.js (hasCommandPermission)
+  │             │     └── Requête MySQL (table permissions / command_permissions)
+  │             └── Exécution : command.execute(interaction, client)
+  │
+  ├── 2. isButton()
+  │       └── src/handlers/button.js
+  │             ├── "create_ticket_*" / "cgu_accept_*" -> tickets/create.js (createTicketChannel)
+  │             ├── "ticket_close" / "ticket_claim"    -> tickets/close.js / claim.js
+  │             ├── "btn_config_*"                     -> botconfig/handlers.js (handleBotConfigButtons)
+  │             ├── "tempvoice_*"                      -> tempVoice/panelHandlers.js (handleVoiceButton)
+  │             ├── "btn_template_*"                   -> commands/template.js (handleTemplateActions)
+  │             └── "btn_music_*"                      -> music/panelHandlers.js (handleMusicButtons)
+  │
+  ├── 3. isAnySelectMenu()
+  │       └── src/handlers/selectMenu.js
+  │             ├── "help_category_select"             -> general.js (generateHelpPayload)
+  │             ├── "menu_*" / "select_*"              -> tickets/configPanel.js
+  │             ├── "select_config_*"                  -> botconfig/handlers.js
+  │             ├── "template_load_select"             -> template/loadHelper.js (execute_load)
+  │             └── "tempvoice_select_*"               -> tempVoice/panelHandlers.js
+  │
+  └── 4. isModalSubmit()
+          └── src/handlers/modal.js
+                ├── "template_upload_modal"            -> Parsing JSON + Insertion MySQL (user_templates)
+                ├── "modal_config_*"                   -> tickets/configPanel.js
+                ├── "modal_tempvoice_*"                -> tempVoice/panelHandlers.js
+                └── "modal_sanction_*"                 -> sanctionManager/handlers.js
+
+Persistance et Synchronisation :
+  - Cache Mémoire L1 (guildSettingsCache.js) synchronisé avec MySQL (table guild_settings, colonne template_content)
+  - Tables spécifiques MySQL : tickets, user_templates, temp_active_channels, temp_voice_presets, guild_sanctions
+  - Appels API REST Discord : channels.create, permissions overwrites, pin message, bulkDelete
+  - Fin d'interaction : reply / deferReply / editReply / update
+
+--------------------------------------------------------------------------------
+3. FONCTIONNEMENT DETAILLE DE L'EXISTANT
+--------------------------------------------------------------------------------
+
+A. Chargement et enregistrement des commandes :
+   - Au démarrage (src/commands/index.js) :
+     Un fs.readdirSync lit uniquement les fichiers .js à la racine de src/commands/.
+     Les sous-dossiers (botconfig, tickets, recrutement, template) sont importés
+     indirectement par des modules relais à la racine.
+     Les commandes sont stockées dans client.commands (Collection Discord.js).
+   - Déploiement REST (deploy-commands.js) :
+     Lit la racine de src/commands/, convertit via command.data.toJSON(), puis
+     exécute un rest.put sur Routes.applicationGuildCommands (instantané pour SERVER_ID)
+     et Routes.applicationCommands (global).
+   - Mode Préfixe (src/events/messageCreate.js) :
+     Intercepte les messages débutant par le préfixe configuré (ou mention du bot),
+     enrobe le message dans un mock d'interaction (createMessageInteractionWrapper),
+     vérifie les permissions et appelle command.execute().
+
+B. Gestion des customId des composants :
+   - Totalement impérative via de longues chaînes if (customId.startsWith(...)) ou if (customId === ...).
+   - Pas de routeur déclaratif ni de parsing structuré d'arguments.
+   - Les arguments sont encodés par concaténation de chaînes (ex: "create_ticket_support", "btn_config_help_general").
+   - Double aiguillage : une première cascade dans les handlers globaux (button.js, selectMenu.js, modal.js),
+     puis une seconde cascade dans les sous-modules métiers (ex: botconfig/handlers.js contient plus de 30 if consécutifs).
+
+C. Modules en place et communication :
+   - Anti-Nuke / Anti-Raid / Anti-Lien :
+     Écoute 8 événements Discord. Maintient un tracker en mémoire vive.
+     Applique des sanctions (ban, kick, demote) et logue dans les salons dédiés.
+   - Tickets :
+     Création via boutons/CGU/modals UserInfo. Salons textuels dédiés avec permissions
+     personnalisées. Claim, close, renommage et panneau de configuration interactif complet.
+   - TempVoice (Salons Vocaux Temporaires & par Rôle) :
+     Déclenché dans voiceStateUpdate. Crée automatiquement un salon vocal éphémère ou
+     catégorisé par rôle, auto-déplace le membre et envoie un panneau textuel interactif.
+   - BotConfig :
+     Hub géant de paramétrage (Anti-Nuke, Logs, Canvas, Rôles, Salons de statistiques, Templates).
+   - Templates Serveur :
+     Sauvegarde et reconstruction complète d'un serveur Discord à partir d'un schéma JSON.
+   - Abonnements Sellauth :
+     Express écoute /webhook/sellauth, valide le HMAC-SHA256, attribue les rôles Discord,
+     stocke dans SQLite et débloque les quotas (Free / Premium / Gold).
+   - Musique :
+     Lavalink Manager (lavalink-client v2) avec lanceur local lavalinkLauncher.js.
+   - Communication inter-modules :
+     - Via le cache mémoire L1 (guildSettingsCache.js) relié à template_content (MySQL).
+     - Via src/shared.js (Maps en mémoire pour tempVoiceChannels, ticketPendingForms, botMutedUsers).
+     - Via le job designer-apply.job.js surveillant la BDD MySQL toutes les 30s pour le site faychan.fr.
+
+--------------------------------------------------------------------------------
+4. AUDIT TECHNIQUE & POINTS FAIBLES MAJEURS
+--------------------------------------------------------------------------------
+
+1. Risque critique de Timeout 3 secondes Discord (10062 Unknown interaction) :
+   - Discord exige un accusé de réception (deferReply ou deferUpdate) sous 3000 ms.
+   - Dans src/commands/tickets/create.js (createTicketChannel), le code lit la config,
+     crée le salon via l'API REST, envoie le message V2, l'épingle, et seulement APRES
+     appelle interaction.reply().
+   - Si Discord met plus de 3s à créer le salon et pinner le message, l'interaction échoue.
+   - Le code masque d'ailleurs artificiellement l'erreur ligne 180 (if (err.code !== 10062)).
+   - Même problème dans modal.js (template_upload_modal) sans deferReply préalable.
+
+2. Fichiers volumineux ("God Files") :
+   - src/utils/tempVoice/panelHandlers.js : 1 038 lignes (44 Ko)
+   - src/commands/tickets/configPanel.js  : 749 lignes (47 Ko)
+   - src/commands/botconfig/generators.js : 49 Ko
+   - src/commands/botconfig/handlers.js   : 774 lignes (38 Ko)
+   - src/commands/template/loadHelper.js  : 785 lignes (32 Ko)
+   - src/events/voiceStateUpdate.js       : 429 lignes (20 Ko)
+
+3. Logique métier massive dans les listeners d'événements :
+   - voiceStateUpdate.js concentre toute la logique de création de salons, de calculs
+     de permissions, de création de catégories et d'envoi de panels dans l'écouteur.
+   - antiNuke.js exécute fetchAuditLogs({ limit: 5 }) de façon répétée sur chaque action,
+     ce qui expose le bot à un rate-limit immédiat (429 Too Many Requests) en cas de raid.
+
+4. Absence de contrôle de permissions centralisé pour les composants :
+   - slashCommand.js vérifie hasCommandPermission(interaction.member, commandName).
+   - button.js, selectMenu.js et modal.js n'ont AUCUN filtre de permissions centralisé.
+     Chaque handler doit penser à vérifier manuellement les droits ; en cas d'oubli,
+     n'importe quel utilisateur peut déclencher l'action du composant.
+
+5. Bug critique : Tâche cron d'expiration des abonnements non démarrée :
+   - src/jobs/subscriptionCron.js vérifie chaque minute les abonnements Sellauth expirés
+     dans SQLite pour retirer le rôle Discord.
+   - Or startSubscriptionCron(client) n'est JAMAIS appelé dans index.js !
+   - Conséquence : les rôles d'abonnements expirés ne sont jamais retirés automatiquement.
+
+6. Séquence de démarrage ralentie (environ 80 secondes de sleep) :
+   - Dans index.js, la fonction stepPause() effectue 10 secondes de pause (7s + 3s)
+     entre chaque étape. Avec 8 étapes, le bot met plus de 1 minute et 20 secondes
+     à être prêt, ralentissant fortement les redémarrages en production.
+
+7. Architecture hybride et asymétrique des bases de données :
+   - Coexistence d'un pool MySQL et d'une base SQLite (subscriptions.db).
+   - Le job designer-apply.job.js crée une nouvelle connexion brute MySQL toutes les 30s
+     au lieu d'utiliser le pool partagé de src/data/db.js.
+   - États volatils stockés en mémoire vive pure dans src/shared.js (perdus en cas de crash).
+================================================================================

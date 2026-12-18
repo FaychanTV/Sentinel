@@ -1,0 +1,378 @@
+{
+  "serverName": "Akatsuki #comeback",
+  "commandes_aide": "```\nCommandes de gestion du serveur :\n- /help        : Affiche l'aide et la liste des commandes.\n- /clear       : Efface un nombre spécifique de messages dans le salon courant.\n- /permissions : Gère les accès aux commandes du bot pour les rôles.\n- /template    : Gère la sauvegarde et la reconstruction totale du serveur.\n- /planserver  : Affiche les informations d'abonnement et le propriétaire du serveur.\n- /ticket      : Affiche le panneau d'ouverture de tickets de support.\n- /ticketconfig: Configure en profondeur les salons, catégories et options de ticket.\n```",
+  "settings": {
+    "auto_role": {
+      "enabled": true,
+      "default_role_key": "default_membre",
+      "description": "Attribué automatiquement aux nouveaux membres dès leur arrivée."
+    }
+  },
+  "roles": [
+    {
+      "key": "perm_admin",
+      "name": "⚡",
+      "color": "#FF0055",
+      "hoist": true,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Accès Administrateur global au serveur."
+    },
+    {
+      "key": "fondateur",
+      "name": "👑 | Fondateur",
+      "color": "#00F5D4",
+      "hoist": true,
+      "role_category_voice": true,
+      "permissions": [
+        "MANAGE_GUILD",
+        "MANAGE_ROLES",
+        "MANAGE_CHANNELS",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_MESSAGES",
+        "VIEW_AUDIT_LOG",
+        "MODERATE_MEMBERS",
+        "MANAGE_WEBHOOKS",
+        "MANAGE_NICKNAMES",
+        "MANAGE_EVENTS"
+      ],
+      "description": "Créateur et propriétaire principal du projet."
+    },
+    {
+      "key": "co_fondateur",
+      "name": "🔱 | Co-Fondateur",
+      "color": "#00E5FF",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_GUILD",
+        "MANAGE_ROLES",
+        "MANAGE_CHANNELS",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_MESSAGES",
+        "VIEW_AUDIT_LOG",
+        "MODERATE_MEMBERS"
+      ],
+      "description": "Co-Gestionnaire principal du serveur privé."
+    },
+    {
+      "key": "administrateur",
+      "name": "🛡️ | Administrateur",
+      "color": "#00B4D8",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_GUILD",
+        "MANAGE_ROLES",
+        "MANAGE_CHANNELS",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "VIEW_AUDIT_LOG"
+      ],
+      "description": "Gestion globale de l'administration et de l'équipe."
+    },
+    {
+      "key": "moderateur",
+      "name": "⚔️ | Modérateur",
+      "color": "#0077B6",
+      "hoist": true,
+      "permissions": [
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MANAGE_MESSAGES",
+        "MUTE_MEMBERS",
+        "MOVE_MEMBERS"
+      ],
+      "description": "Gestion de la modération et du respect des règles."
+    },
+    {
+      "key": "acces_logs",
+      "name": "📂 | Accès Logs",
+      "color": "#1E3A8A",
+      "hoist": true,
+      "permissions": [
+        "VIEW_AUDIT_LOG"
+      ],
+      "description": "Accès à la consultation des salons de logs système."
+    },
+    {
+      "key": "acces_recrutement",
+      "name": "🤝 | Accès Recrutement",
+      "color": "#2B4C7E",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL"
+      ],
+      "description": "Gestion et délibération sur les candidatures staff."
+    },
+    {
+      "key": "support_staff",
+      "name": "🎫 | Support Staff",
+      "color": "#4A5D78",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL"
+      ],
+      "description": "Prise en charge des tickets d'assistance."
+    },
+    {
+      "key": "membre_vip",
+      "name": "⭐ | Membre VIP",
+      "color": "#FFD700",
+      "hoist": true,
+      "permissions": [
+        "USE_EXTERNAL_EMOJIS",
+        "EMBED_LINKS",
+        "ATTACH_FILES"
+      ],
+      "description": "Accès privilège VIP avec partage multimédia étendu."
+    },
+    {
+      "key": "perm_link",
+      "name": "🔗 | Accès Lien",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "USE_EXTERNAL_EMOJIS",
+        "USE_EXTERNAL_STICKERS"
+      ],
+      "description": "Autorise l'envoi de liens, médias et emojis externes."
+    },
+    {
+      "key": "default_membre",
+      "name": "👤 | Membre",
+      "color": "#B0BAC9",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "USE_APPLICATION_COMMANDS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD"
+      ],
+      "description": "Rôle par défaut attribué automatiquement."
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "USE_APPLICATION_COMMANDS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD"
+      ],
+      "description": "Permissions de base du serveur."
+    }
+  ],
+  "categories": [
+    {
+      "name": "📌・INFORMATIONS",
+      "channels": [
+        {
+          "name": "📢・annonces",
+          "type": "announcement",
+          "readonly_for_everyone": true,
+          "description": "Annonces officielles du serveur privé."
+        },
+        {
+          "name": "📜・règlement",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Règlement intérieur et consignes."
+        },
+        {
+          "name": "👋・bienvenue",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "behavior": "welcome_channel",
+          "description": "Accueil automatique des nouveaux membres."
+        },
+        {
+          "name": "🚪・au-revoir",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "behavior": "leave_channel",
+          "description": "Notifications de départ."
+        }
+      ]
+    },
+    {
+      "name": "💬・ESPACE PRINCIPAL",
+      "channels": [
+        {
+          "name": "💬・général",
+          "type": "text",
+          "description": "Discussion générale entre les membres."
+        },
+        {
+          "name": "🖼️・médias",
+          "type": "text",
+          "description": "Partage de photos, images et vidéos."
+        },
+        {
+          "name": "🔗・liens-partages",
+          "type": "text",
+          "allow_links_for_everyone": true,
+          "description": "Salon autorisé pour le partage de liens et réseaux."
+        }
+      ]
+    },
+    {
+      "name": "🎫・SUPPORT & RECRUTEMENT",
+      "channels": [
+        {
+          "name": "🎫・support-tickets",
+          "type": "text",
+          "description": "Ouverture des tickets d'assistance."
+        },
+        {
+          "name": "🤝・avis-recrutement",
+          "type": "text",
+          "behavior": "recruitment_channel",
+          "description": "Salon central d'avis et délibérations sur les candidatures."
+        },
+        {
+          "name": "➕・créer-vocal",
+          "type": "voice",
+          "behavior": "create_vocale",
+          "permissions_override": {
+            "everyone": [
+              "VIEW_CHANNEL",
+              true,
+              "CONNECT",
+              true,
+              "SPEAK",
+              true,
+              "USE_VAD",
+              true
+            ]
+          },
+          "description": "Rejoignez pour créer votre salon vocal privé temporaire."
+        },
+        {
+          "name": "👑・vocal-fondateur",
+          "type": "voice",
+          "behavior": "role_category_voice",
+          "description": "Salon vocal synchronisé et verrouillé pour le rôle Fondateur."
+        }
+      ]
+    },
+    {
+      "name": "🔒・ESPACE GESTION & MODÉRATION",
+      "permissions_override": {
+        "everyone": [
+          "VIEW_CHANNEL",
+          false
+        ],
+        "moderateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "administrateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "support_staff": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "acces_recrutement": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "fondateur": [
+          "VIEW_CHANNEL",
+          true
+        ]
+      },
+      "channels": [
+        {
+          "name": "💬・chat-staff",
+          "type": "text",
+          "description": "Discussion privée de l'équipe de modération."
+        },
+        {
+          "name": "⚖️・panneau-sanctions",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "behavior": "sanction_panel",
+          "description": "Panneau d'administration et d'application des sanctions."
+        },
+        {
+          "name": "💻・commandes-admin",
+          "type": "text",
+          "description": "Exécution des commandes de gestion et configuration du bot."
+        }
+      ]
+    },
+    {
+      "name": "📊・LOGS & TRAÇABILITÉ",
+      "permissions_override": {
+        "everyone": [
+          "VIEW_CHANNEL",
+          false
+        ],
+        "administrateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "fondateur": [
+          "VIEW_CHANNEL",
+          true
+        ],
+        "acces_logs": [
+          "VIEW_CHANNEL",
+          true
+        ]
+      },
+      "channels": [
+        {
+          "name": "🛠️・logs-modération",
+          "type": "text",
+          "behavior": "log_moderation",
+          "description": "Historique des sanctions, expulsés, bannis et avertissements."
+        },
+        {
+          "name": "📝・logs-messages",
+          "type": "text",
+          "behavior": "log_messages",
+          "description": "Historique des messages édités et supprimés."
+        },
+        {
+          "name": "⚙️・logs-serveur",
+          "type": "text",
+          "behavior": "log_serveur",
+          "description": "Journal d'audit des rôles, salons, emojis et webhooks."
+        },
+        {
+          "name": "👤・logs-membres",
+          "type": "text",
+          "behavior": "log_membres",
+          "description": "Suivi des profils, surnoms et rôles membres."
+        },
+        {
+          "name": "🚪・logs-accès",
+          "type": "text",
+          "behavior": "log_access",
+          "description": "Journal d'arrivées, départs et invitations du serveur."
+        },
+        {
+          "name": "🎙️・logs-vocal",
+          "type": "text",
+          "behavior": "log_vocal",
+          "description": "Suivi des mouvements et connexions vocales."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1017 @@
+{
+  "serverName": "G4 X ECL CUP",
+  "commandes_aide": "```\nTournoi G4 X ECL CUP - Commandes Sentinel :\n- /template : Gestion et déploiement du serveur de tournoi\n- /ticket   : Panneau de gestion des tickets et litiges\n- /botconfig: Configuration de la sécurité et des logs\n```",
+  "settings": {
+    "auto_role": {
+      "enabled": false,
+      "default_role_key": "spectateur",
+      "description": "Attribué automatiquement aux nouveaux arrivants si activé."
+    }
+  },
+  "roles": [
+    {
+      "key": "fondateur",
+      "name": "👑 | Organisation & Fondateur",
+      "color": "#E74C3C",
+      "hoist": true,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Direction générale et organisation officielle du tournoi G4 X ECL CUP."
+    },
+    {
+      "key": "arbitre",
+      "name": "🛡️ | Arbitre / Staff",
+      "color": "#3498DB",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_CHANNELS",
+        "MANAGE_MESSAGES",
+        "MUTE_MEMBERS",
+        "DEAFEN_MEMBERS",
+        "MOVE_MEMBERS",
+        "KICK_MEMBERS",
+        "VIEW_AUDIT_LOG",
+        "MODERATE_MEMBERS"
+      ],
+      "description": "Supervision des matchs, respect des règles et gestion des litiges."
+    },
+    {
+      "key": "caster",
+      "name": "🎙️ | Caster / Streamer",
+      "color": "#F1C40F",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "CONNECT",
+        "SPEAK",
+        "STREAM",
+        "USE_VAD"
+      ],
+      "description": "Commentateurs officiels et diffuseurs en direct du tournoi."
+    },
+    {
+      "key": "capitaine",
+      "name": "🧢 | Capitaine",
+      "color": "#E67E22",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "ATTACH_FILES",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD"
+      ],
+      "description": "Représentant officiel de l'équipe (autorisé à écrire dans le salon Pick & Ban)."
+    },
+    {
+      "key": "equipe_01",
+      "name": "👥 | Équipe 01",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 01."
+    },
+    {
+      "key": "equipe_02",
+      "name": "👥 | Équipe 02",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 02."
+    },
+    {
+      "key": "equipe_03",
+      "name": "👥 | Équipe 03",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 03."
+    },
+    {
+      "key": "equipe_04",
+      "name": "👥 | Équipe 04",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 04."
+    },
+    {
+      "key": "equipe_05",
+      "name": "👥 | Équipe 05",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 05."
+    },
+    {
+      "key": "equipe_06",
+      "name": "👥 | Équipe 06",
+      "color": "#00F5D4",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 06."
+    },
+    {
+      "key": "equipe_07",
+      "name": "👥 | Équipe 07",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 07."
+    },
+    {
+      "key": "equipe_08",
+      "name": "👥 | Équipe 08",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 08."
+    },
+    {
+      "key": "equipe_09",
+      "name": "👥 | Équipe 09",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 09."
+    },
+    {
+      "key": "equipe_10",
+      "name": "👥 | Équipe 10",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 10."
+    },
+    {
+      "key": "equipe_11",
+      "name": "👥 | Équipe 11",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 11."
+    },
+    {
+      "key": "equipe_12",
+      "name": "👥 | Équipe 12",
+      "color": "#9B59B6",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "STREAM"
+      ],
+      "description": "Rôle réservé aux joueurs de l'Équipe 12."
+    },
+    {
+      "key": "joueur",
+      "name": "🎮 | Joueur",
+      "color": "#2ECC71",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "ADD_REACTIONS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD"
+      ],
+      "description": "Joueur participant inscrit au tournoi."
+    },
+    {
+      "key": "spectateur",
+      "name": "👁️ | Spectateur",
+      "color": "#95A5A6",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "ADD_REACTIONS"
+      ],
+      "description": "Public et spectateurs du tournoi."
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "READ_MESSAGE_HISTORY"
+      ],
+      "description": "Permissions par défaut pour les visiteurs."
+    }
+  ],
+  "categories": [
+    {
+      "name": "🏆・INFOS & TOURNOI",
+      "channels": [
+        {
+          "name": "📢・annonces",
+          "type": "announcement",
+          "readonly_for_everyone": true,
+          "description": "Annonces officielles, horaires, informations clés du tournoi G4 X ECL CUP."
+        },
+        {
+          "name": "📜・règles-du-tournoi",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Règlement officiel, format de la compétition, sanctions et comportement."
+        },
+        {
+          "name": "🎨・logo-et-médias",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Logos officiels G4 X ECL, bannières, assets graphiques et réseaux."
+        },
+        {
+          "name": "🏆・bracket-et-arbre",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Arbre du tournoi en direct, liens Toornament / Challonge / Battlefy."
+        },
+        {
+          "name": "📅・planning-matchs",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Ordre de passage, horaires des matchs et rotations des équipes."
+        }
+      ]
+    },
+    {
+      "name": "⚔️・MATCHS & COMPÉTITION",
+      "channels": [
+        {
+          "name": "🎯・pick-et-ban",
+          "type": "text",
+          "description": "Salon officiel de Pick & Ban. Seuls les Capitaines et le Staff peuvent écrire.",
+          "permissions_override": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES",
+                "ADD_REACTIONS"
+              ]
+            },
+            "capitaine": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES",
+                "READ_MESSAGE_HISTORY",
+                "ATTACH_FILES",
+                "EMBED_LINKS"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES",
+                "READ_MESSAGE_HISTORY",
+                "MANAGE_MESSAGES"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES",
+                "READ_MESSAGE_HISTORY",
+                "MANAGE_MESSAGES"
+              ]
+            }
+          }
+        },
+        {
+          "name": "📊・résultats-et-scores",
+          "type": "text",
+          "readonly_for_everyone": true,
+          "description": "Validation officielle des scores et victoires par les arbitres."
+        },
+        {
+          "name": "📷・screens-preuves",
+          "type": "text",
+          "allow_links_for_everyone": true,
+          "description": "Les capitaines envoient les captures d'écran de fin de manche."
+        }
+      ]
+    },
+    {
+      "name": "💬・COMMUNAUTÉ",
+      "channels": [
+        {
+          "name": "💬・discussion-générale",
+          "type": "text",
+          "description": "Discussions générales entre joueurs, équipes et spectateurs."
+        },
+        {
+          "name": "🤝・recherche-scrims",
+          "type": "text",
+          "description": "Entraînements, échauffements et matchs amicaux avant le tournoi."
+        },
+        {
+          "name": "🤖・commandes-bots",
+          "type": "text",
+          "description": "Commandes Sentinel et interactions bots."
+        }
+      ]
+    },
+    {
+      "name": "🎫・SUPPORT & LITIGES",
+      "channels": [
+        {
+          "name": "🎫・tickets-plaintes",
+          "type": "text",
+          "behavior": "ticket_channel",
+          "readonly_for_everyone": true,
+          "description": "Cliquez pour ouvrir un ticket privé en cas de problème, litige ou plainte."
+        },
+        {
+          "name": "❓・questions-arbitres",
+          "type": "text",
+          "description": "Posez vos questions rapides au staff et corps arbitral."
+        }
+      ]
+    },
+    {
+      "name": "🔊・VOCAUX ÉQUIPES (1 À 6)",
+      "channels": [
+        {
+          "name": "🔊・Équipe 01",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 01.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_01": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 02",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 02.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_02": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 03",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 03.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_03": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 04",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 04.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_04": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 05",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 05.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_05": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 06",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 06.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_06": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔊・VOCAUX ÉQUIPES (7 À 12)",
+      "channels": [
+        {
+          "name": "🔊・Équipe 07",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 07.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_07": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 08",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 08.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_08": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 09",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 09.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_09": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 10",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 10.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_10": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 11",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 11.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_11": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Équipe 12",
+          "type": "voice",
+          "description": "Salon vocal privatisé pour l'Équipe 12.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "equipe_12": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM",
+                "USE_VAD"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎙️・VOCAUX MATCHS & CAST",
+      "channels": [
+        {
+          "name": "🎙️・Casters & Streamers",
+          "type": "voice",
+          "description": "Vocal réservé à la régie, casters et diffuseurs.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "caster": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK",
+                "STREAM"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🧢・Briefing Capitaines",
+          "type": "voice",
+          "description": "Réunion pré-match entre capitaines et arbitres.",
+          "permissions_override": {
+            "everyone": {
+              "deny": [
+                "CONNECT"
+              ],
+              "allow": [
+                "VIEW_CHANNEL"
+              ]
+            },
+            "capitaine": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "arbitre": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            },
+            "fondateur": {
+              "allow": [
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        },
+        {
+          "name": "🔊・Salon d'Attente",
+          "type": "voice",
+          "description": "Salle d'attente générale pour les participants.",
+          "permissions_override": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛡️・ADMINISTRATION & LOGS",
+      "permissions_override": {
+        "everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        },
+        "arbitre": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY"
+          ]
+        },
+        "fondateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY",
+            "MANAGE_CHANNELS"
+          ]
+        }
+      },
+      "channels": [
+        {
+          "name": "💬・staff-chat",
+          "type": "text",
+          "description": "Salon privé de l'équipe d'arbitrage et orga."
+        },
+        {
+          "name": "🔨・staff-vocal",
+          "type": "voice",
+          "description": "Vocal privé des arbitres."
+        },
+        {
+          "name": "⚖️・panneau-sanctions",
+          "type": "text",
+          "behavior": "sanction_panel",
+          "description": "Suivi des avertissements, disqualifications et sanctions."
+        },
+        {
+          "name": "📋・logs-modération",
+          "type": "text",
+          "behavior": "log_moderation",
+          "description": "Historique des sanctions et actions de modération."
+        },
+        {
+          "name": "📝・logs-messages",
+          "type": "text",
+          "behavior": "log_messages",
+          "description": "Traces des messages supprimés et édités."
+        },
+        {
+          "name": "⚙️・logs-serveur",
+          "type": "text",
+          "behavior": "log_serveur",
+          "description": "Historique des actions sur les rôles et salons."
+        }
+      ]
+    }
+  ]
+}

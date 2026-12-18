@@ -1,0 +1,96 @@
+{
+  "_comment": "Grants d'abonnement manuels (à vie ou avec durée). Clé = Discord User ID du propriétaire du serveur.",
+  "_structure": {
+    "USER_ID": {
+      "level": "free | premium | gold",
+      "expires_at": "ISO-8601 datetime ou null pour lifetime",
+      "granted_by": "Discord User ID de l'admin qui a accordé",
+      "granted_at": "ISO-8601 datetime",
+      "note": "Commentaire libre"
+    }
+  },
+  "654774722172813318": {
+    "level": "premium",
+    "expires_at": "2026-08-16T14:43:34.708Z",
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-07-17T14:43:34.709Z",
+    "note": ""
+  },
+  "654377768473067530": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:40:13.124Z",
+    "note": ""
+  },
+  "1518297983190565076": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:38:31.240Z",
+    "note": ""
+  },
+  "1355882287538896916": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:38:13.955Z",
+    "note": ""
+  },
+  "1261670689556140054": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:37:39.645Z",
+    "note": ""
+  },
+  "1392275356991619308": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-07-23T19:19:53.792Z",
+    "note": ""
+  },
+  "824754025819013142": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:38:46.975Z",
+    "note": "sorry"
+  },
+  "1337216720833744927": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:38:01.888Z",
+    "note": ""
+  },
+  "1171062913855914054": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-09-03T02:37:49.545Z",
+    "note": ""
+  },
+  "1524117962024423494": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-07-29T06:23:27.677Z",
+    "note": ""
+  },
+  "1471468758622142686": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-08-11T23:56:40.617Z",
+    "note": ""
+  },
+  "711141268788609084": {
+    "level": "gold",
+    "expires_at": null,
+    "granted_by": "1261670689556140054",
+    "granted_at": "2026-08-17T01:48:34.122Z",
+    "note": ""
+  }
+}

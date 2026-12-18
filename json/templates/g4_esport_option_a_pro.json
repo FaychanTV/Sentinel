@@ -1,0 +1,1880 @@
+{
+  "metadata": {
+    "serverName": "G4 ESPORT | OFFICIAL",
+    "templateVersion": "2.0.0-PRO",
+    "option": "A",
+    "edition": "Pro Clean Esports Edition",
+    "description": "Architecture e-sport épurée, sécurisée, hiérarchisée et prête pour les tournois CDL & 8s.",
+    "exportedAt": "2026-11-21T22:58:55.445Z",
+    "rolesCount": 37,
+    "categoriesCount": 8,
+    "textChannelsCount": 34,
+    "voiceChannelsCount": 14,
+    "totalChannelsCount": 48
+  },
+  "settings": {
+    "auto_role": {
+      "enabled": true,
+      "default_role_key": "member",
+      "description": "Attribué automatiquement aux nouveaux membres."
+    }
+  },
+  "roles": [
+    {
+      "key": "bot_sentinel",
+      "name": "🛡️ | Sentinel",
+      "color": "#9B59B6",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "8",
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Bot de sécurité et gestion"
+    },
+    {
+      "key": "direction",
+      "name": "👑 | Direction G4",
+      "color": "#AA3B3B",
+      "hoist": true,
+      "mentionable": true,
+      "permissionsBitfield": "8",
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Présidence & Gérance"
+    },
+    {
+      "key": "admin",
+      "name": "💫 | Administrateur",
+      "color": "#369876",
+      "hoist": true,
+      "mentionable": true,
+      "permissionsBitfield": "8",
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Administration générale"
+    },
+    {
+      "key": "resp_pole",
+      "name": "🛡️ | Responsable Pôle",
+      "color": "#9E6BFF",
+      "hoist": true,
+      "mentionable": true,
+      "permissionsBitfield": "2150747136",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Responsables pôles"
+    },
+    {
+      "key": "moderateur",
+      "name": "📚 | Modérateur",
+      "color": "#E6C30F",
+      "hoist": true,
+      "mentionable": true,
+      "permissionsBitfield": "1101688597638",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "MANAGE_MESSAGES",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MODERATE_MEMBERS",
+        "VIEW_AUDIT_LOG",
+        "MUTE_MEMBERS",
+        "DEAFEN_MEMBERS",
+        "MOVE_MEMBERS",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Modération du serveur"
+    },
+    {
+      "key": "tresorier",
+      "name": "🏆 | Trésorier",
+      "color": "#9E6BFF",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "20049040",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "MANAGE_MESSAGES",
+        "MANAGE_CHANNELS",
+        "VIEW_AUDIT_LOG",
+        "CONNECT",
+        "SPEAK",
+        "MOVE_MEMBERS"
+      ],
+      "description": "Gestion financière et boutique"
+    },
+    {
+      "key": "community_manager",
+      "name": "📢 | Community Manager",
+      "color": "#E67E22",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "2147740672",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "MENTION_EVERYONE",
+        "USE_APPLICATION_COMMANDS",
+        "MANAGE_MESSAGES"
+      ],
+      "description": "Communication et réseaux"
+    },
+    {
+      "key": "graphiste_monteur",
+      "name": "🖊️ | Graphiste & Monteur",
+      "color": "#C7ABE2",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "2150747136",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Création visuelle & vidéo"
+    },
+    {
+      "key": "caster",
+      "name": "🤝 | Caster & Streamer",
+      "color": "#F1C40F",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "2150747136",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Casters & Streamers officiels"
+    },
+    {
+      "key": "sep_esport",
+      "name": "★━━━ ESPORT & COMPÉTITION ━━━★",
+      "color": "#000000",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Séparateur"
+    },
+    {
+      "key": "coach",
+      "name": "🎯 | Coach Esport",
+      "color": "#FF0000",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "2167475968",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "STREAM",
+        "PRIORITY_SPEAKER",
+        "MOVE_MEMBERS",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Coachs équipes officielles"
+    },
+    {
+      "key": "captain",
+      "name": "👑 | Capitaine Roster",
+      "color": "#F1C40F",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "3215104",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "CONNECT",
+        "SPEAK",
+        "STREAM",
+        "PRIORITY_SPEAKER"
+      ],
+      "description": "Capitaines d'équipes"
+    },
+    {
+      "key": "roster_g4",
+      "name": "⚡ | Joueur Roster G4",
+      "color": "#A9C9FF",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueurs sous contrat G4"
+    },
+    {
+      "key": "challenger",
+      "name": "⚔️ | Roster Challenger",
+      "color": "#FFBB00",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Équipe Challengers"
+    },
+    {
+      "key": "fa",
+      "name": "🔍 | Joueur F/A",
+      "color": "#AA3B3B",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Free Agent en recherche d'équipe"
+    },
+    {
+      "key": "sep_ranks",
+      "name": "★━━━ COD RANKS ━━━★",
+      "color": "#000000",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Séparateur"
+    },
+    {
+      "key": "rank_top250",
+      "name": "🔥 | Top 250",
+      "color": "#F6D600",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Top 250"
+    },
+    {
+      "key": "rank_iridescent",
+      "name": "🔮 | Iridescent",
+      "color": "#7D3C98",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Iridescent"
+    },
+    {
+      "key": "rank_crimson",
+      "name": "🔴 | Écarlate",
+      "color": "#E74C3C",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Écarlate"
+    },
+    {
+      "key": "rank_diamond",
+      "name": "💎 | Diamant",
+      "color": "#3498DB",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Diamant"
+    },
+    {
+      "key": "rank_platinum",
+      "name": "🟢 | Platine",
+      "color": "#1ABC9C",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Platine"
+    },
+    {
+      "key": "rank_gold",
+      "name": "🟡 | Or",
+      "color": "#F39C12",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Or"
+    },
+    {
+      "key": "rank_silver",
+      "name": "⚪ | Argent",
+      "color": "#BDC3C7",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Argent"
+    },
+    {
+      "key": "rank_bronze",
+      "name": "🟤 | Bronze",
+      "color": "#A0522D",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Ranked Call of Duty - Bronze"
+    },
+    {
+      "key": "sep_games",
+      "name": "★━━━ JEUX & MULTIGAMING ━━━★",
+      "color": "#000000",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Séparateur"
+    },
+    {
+      "key": "game_cod",
+      "name": "🎮 | Call of Duty",
+      "color": "#CE0AAA",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur Call of Duty"
+    },
+    {
+      "key": "game_warzone",
+      "name": "🪖 | Warzone",
+      "color": "#2ECC71",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur Warzone"
+    },
+    {
+      "key": "game_rl",
+      "name": "🚀 | Rocket League",
+      "color": "#000693",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur Rocket League"
+    },
+    {
+      "key": "sep_platform",
+      "name": "★━━━ PLATEFORME ━━━★",
+      "color": "#000000",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Séparateur"
+    },
+    {
+      "key": "plat_pc",
+      "name": "💻 | PC",
+      "color": "#34495E",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur PC"
+    },
+    {
+      "key": "plat_ps",
+      "name": "🎮 | PlayStation",
+      "color": "#3498DB",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur PlayStation"
+    },
+    {
+      "key": "plat_xbox",
+      "name": "🟩 | Xbox",
+      "color": "#2ECC71",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur Xbox"
+    },
+    {
+      "key": "sep_commu",
+      "name": "★━━━ COMMUNAUTÉ ━━━★",
+      "color": "#000000",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Séparateur"
+    },
+    {
+      "key": "member",
+      "name": "⭐ | Membre G4",
+      "color": "#FEFEFE",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Membre de la communauté"
+    },
+    {
+      "key": "team_bot",
+      "name": "🤖 | Team Bot",
+      "color": "#95A5A6",
+      "hoist": true,
+      "mentionable": false,
+      "permissionsBitfield": "1101662383248",
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "READ_MESSAGE_HISTORY",
+        "MANAGE_MESSAGES",
+        "MANAGE_CHANNELS",
+        "VIEW_AUDIT_LOG",
+        "MODERATE_MEMBERS",
+        "CONNECT",
+        "SPEAK",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Bots utilitaires"
+    },
+    {
+      "key": "inactif",
+      "name": "🔸 | Joueur Inactif",
+      "color": "#FF4D00",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Joueur temporairement inactif"
+    },
+    {
+      "key": "muted",
+      "name": "🔇 | Muted",
+      "color": "#979C9F",
+      "hoist": false,
+      "mentionable": false,
+      "permissionsBitfield": "0",
+      "permissions": [],
+      "description": "Membre réduit au silence"
+    }
+  ],
+  "categories": [
+    {
+      "name": "📌・ACCUEIL & INFORMATIONS",
+      "channels": [
+        {
+          "name": "👋・bienvenue",
+          "type": "text",
+          "topic": "Bienvenue sur le serveur officiel G4 Esport !",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES",
+                "ADD_REACTIONS"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2112"
+            }
+          },
+          "parent": "📌・ACCUEIL & INFORMATIONS"
+        },
+        {
+          "name": "📜・reglement",
+          "type": "text",
+          "topic": "Règlement général et conditions de la communauté",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "📌・ACCUEIL & INFORMATIONS"
+        },
+        {
+          "name": "📢・annonces-officielles",
+          "type": "announcement",
+          "topic": "Annonces majeures et communications G4",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "📌・ACCUEIL & INFORMATIONS"
+        },
+        {
+          "name": "🏆・palmares-et-trophees",
+          "type": "text",
+          "topic": "Palmarès officiel, titres et exploits esport G4",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "📌・ACCUEIL & INFORMATIONS"
+        },
+        {
+          "name": "🛒・boutique-et-sponsors",
+          "type": "text",
+          "topic": "Boutique officielle, merch et offres partenaires",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "📌・ACCUEIL & INFORMATIONS"
+        }
+      ]
+    },
+    {
+      "name": "🛡️・ADMINISTRATION & STAFF",
+      "channels": [
+        {
+          "name": "💬・staff-general",
+          "type": "text",
+          "topic": "Quartier général et discussions staff",
+          "nsfw": false,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "📢・annonces-staff",
+          "type": "text",
+          "topic": "Directives et informations internes pour l'équipe",
+          "nsfw": false,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "📅・reunions-et-planning",
+          "type": "text",
+          "topic": "Ordre du jour des réunions et plannings",
+          "nsfw": false,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "📁・comptes-rendus",
+          "type": "text",
+          "topic": "Archives des décisions et bilans de réunions",
+          "nsfw": false,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "🎫・tickets-support",
+          "type": "text",
+          "topic": "Gestion centralisée du support et litiges",
+          "nsfw": false,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "📊・inactivite-et-suivi",
+          "type": "text",
+          "topic": "Suivi du temps de jeu et de l'assiduité des joueurs",
+          "nsfw": false,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "🔊・QG Staff Vocal",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "bitrate": 64000,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "🔊・Bureau Direction",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "bitrate": 64000,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [],
+              "deny": [
+                "VIEW_CHANNEL",
+                "CONNECT"
+              ],
+              "allowBitfield": "0",
+              "denyBitfield": "1049600"
+            },
+            "👑 | Direction G4": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK"
+              ],
+              "deny": [],
+              "allowBitfield": "3146752",
+              "denyBitfield": "0"
+            },
+            "💫 | Administrateur": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "CONNECT",
+                "SPEAK"
+              ],
+              "deny": [],
+              "allowBitfield": "3146752",
+              "denyBitfield": "0"
+            }
+          },
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        },
+        {
+          "name": "🔊・Salle de Réunion",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "bitrate": 64000,
+          "parent": "🛡️・ADMINISTRATION & STAFF"
+        }
+      ],
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [],
+          "deny": [
+            "VIEW_CHANNEL"
+          ],
+          "allowBitfield": "0",
+          "denyBitfield": "1024"
+        },
+        "👑 | Direction G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "CONNECT"
+          ],
+          "deny": [],
+          "allowBitfield": "1051648",
+          "denyBitfield": "0"
+        },
+        "💫 | Administrateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "CONNECT"
+          ],
+          "deny": [],
+          "allowBitfield": "1051648",
+          "denyBitfield": "0"
+        },
+        "📚 | Modérateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "CONNECT"
+          ],
+          "deny": [],
+          "allowBitfield": "1051648",
+          "denyBitfield": "0"
+        },
+        "🛡️ | Responsable Pôle": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "CONNECT"
+          ],
+          "deny": [],
+          "allowBitfield": "1051648",
+          "denyBitfield": "0"
+        }
+      }
+    },
+    {
+      "name": "⚡・COMPÉTITION & ROSTERS",
+      "channels": [
+        {
+          "name": "📢・annonces-esport",
+          "type": "announcement",
+          "topic": "Annonces tournois, ligues et calendriers compétitifs",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "⚡・COMPÉTITION & ROSTERS"
+        },
+        {
+          "name": "📅・calendrier-matchs",
+          "type": "text",
+          "topic": "Horaires officiels des matchs, scrims et cups",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "⚡・COMPÉTITION & ROSTERS"
+        },
+        {
+          "name": "🎯・scrims-et-resultats",
+          "type": "text",
+          "topic": "Récapitulatif des scores et debriefs de scrims",
+          "nsfw": false,
+          "parent": "⚡・COMPÉTITION & ROSTERS"
+        },
+        {
+          "name": "🧠・tactiques-et-strats",
+          "type": "text",
+          "topic": "Analyses de maps, strats SnD, rotations Hardpoint",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [],
+              "deny": [
+                "VIEW_CHANNEL"
+              ],
+              "allowBitfield": "0",
+              "denyBitfield": "1024"
+            },
+            "⚡ | Joueur Roster G4": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "⚔️ | Roster Challenger": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "🎯 | Coach Esport": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "👑 | Capitaine Roster": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "👑 | Direction G4": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            }
+          },
+          "parent": "⚡・COMPÉTITION & ROSTERS"
+        },
+        {
+          "name": "🎥・vod-review-analyses",
+          "type": "text",
+          "topic": "Replay VODs, clips d'entraînement et points d'amélioration",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [],
+              "deny": [
+                "VIEW_CHANNEL"
+              ],
+              "allowBitfield": "0",
+              "denyBitfield": "1024"
+            },
+            "⚡ | Joueur Roster G4": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "⚔️ | Roster Challenger": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "🎯 | Coach Esport": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            },
+            "👑 | Direction G4": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "SEND_MESSAGES"
+              ],
+              "deny": [],
+              "allowBitfield": "3072",
+              "denyBitfield": "0"
+            }
+          },
+          "parent": "⚡・COMPÉTITION & ROSTERS"
+        },
+        {
+          "name": "📋・recrutement-fa",
+          "type": "text",
+          "topic": "Dépôt des candidatures joueurs et recherche d'équipe",
+          "nsfw": false,
+          "parent": "⚡・COMPÉTITION & ROSTERS"
+        }
+      ]
+    },
+    {
+      "name": "⚔️・LOBBIES SCRIMS & MATCHS",
+      "channels": [
+        {
+          "name": "💬・hub-recherche-scrims",
+          "type": "text",
+          "topic": "Organisation et matchmaking des scrims CDL / Hardpoint",
+          "nsfw": false,
+          "parent": "⚔️・LOBBIES SCRIMS & MATCHS"
+        },
+        {
+          "name": "🔊・CDL Salle Alpha",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 4,
+          "bitrate": 64000,
+          "parent": "⚔️・LOBBIES SCRIMS & MATCHS"
+        },
+        {
+          "name": "🔊・CDL Salle Bravo",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 4,
+          "bitrate": 64000,
+          "parent": "⚔️・LOBBIES SCRIMS & MATCHS"
+        },
+        {
+          "name": "🔊・CDL Salle Charlie",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 4,
+          "bitrate": 64000,
+          "parent": "⚔️・LOBBIES SCRIMS & MATCHS"
+        },
+        {
+          "name": "🔊・Salle de Coaching",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "bitrate": 64000,
+          "parent": "⚔️・LOBBIES SCRIMS & MATCHS"
+        }
+      ]
+    },
+    {
+      "name": "🏟️・LADDER 8s COMPETITIVE",
+      "channels": [
+        {
+          "name": "💬・general-8s",
+          "type": "text",
+          "topic": "Chat général des 8s et pick des capitaines",
+          "nsfw": false,
+          "parent": "🏟️・LADDER 8s COMPETITIVE"
+        },
+        {
+          "name": "⚔️・recherche-8s",
+          "type": "text",
+          "topic": "Trouver des joueurs et composer les lobbies 8s",
+          "nsfw": false,
+          "parent": "🏟️・LADDER 8s COMPETITIVE"
+        },
+        {
+          "name": "📊・classement-8s",
+          "type": "text",
+          "topic": "Leaderboard, MMR et statistiques du ladder 8s",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "🏟️・LADDER 8s COMPETITIVE"
+        },
+        {
+          "name": "📜・reglement-8s",
+          "type": "text",
+          "topic": "Règles officielles du mode 8s et bans CDL",
+          "nsfw": false,
+          "permissionOverwrites": {
+            "everyone": {
+              "allow": [
+                "VIEW_CHANNEL",
+                "READ_MESSAGE_HISTORY"
+              ],
+              "deny": [
+                "SEND_MESSAGES"
+              ],
+              "allowBitfield": "66560",
+              "denyBitfield": "2048"
+            }
+          },
+          "parent": "🏟️・LADDER 8s COMPETITIVE"
+        },
+        {
+          "name": "🔊・Lobby 8s Alpha",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 4,
+          "bitrate": 64000,
+          "parent": "🏟️・LADDER 8s COMPETITIVE"
+        },
+        {
+          "name": "🔊・Lobby 8s Bravo",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 4,
+          "bitrate": 64000,
+          "parent": "🏟️・LADDER 8s COMPETITIVE"
+        }
+      ]
+    },
+    {
+      "name": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "channels": [
+        {
+          "name": "💬・general-chat",
+          "type": "text",
+          "topic": "Salon textuel principal pour tous les membres",
+          "nsfw": false,
+          "parent": "💬・COMMUNAUTÉ & MULTIGAMING"
+        },
+        {
+          "name": "🎬・clips-et-highlights",
+          "type": "text",
+          "topic": "Partage de vos meilleures actions et clutchs",
+          "nsfw": false,
+          "parent": "💬・COMMUNAUTÉ & MULTIGAMING"
+        },
+        {
+          "name": "🖥️・setups-et-configs",
+          "type": "text",
+          "topic": "Photos de vos bureaux, claviers, manettes et astuces PC",
+          "nsfw": false,
+          "parent": "💬・COMMUNAUTÉ & MULTIGAMING"
+        },
+        {
+          "name": "💡・boite-a-idees",
+          "type": "text",
+          "topic": "Suggestions pour améliorer le serveur et la structure",
+          "nsfw": false,
+          "parent": "💬・COMMUNAUTÉ & MULTIGAMING"
+        },
+        {
+          "name": "🎮・warzone-discussion",
+          "type": "text",
+          "topic": "Espace d'échange Battle Royale Warzone",
+          "nsfw": false,
+          "parent": "💬・COMMUNAUTÉ & MULTIGAMING"
+        },
+        {
+          "name": "⚽・rocket-league-chat",
+          "type": "text",
+          "topic": "Espace d'échange Rocket League",
+          "nsfw": false,
+          "parent": "💬・COMMUNAUTÉ & MULTIGAMING"
+        }
+      ]
+    },
+    {
+      "name": "🔊・SALONS VOCAUX COMMUNAUTAIRES",
+      "channels": [
+        {
+          "name": "🔊・Lounge Communautaire",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "bitrate": 64000,
+          "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES"
+        },
+        {
+          "name": "🔊・Duo 1",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 2,
+          "bitrate": 64000,
+          "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES"
+        },
+        {
+          "name": "🔊・Duo 2",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 2,
+          "bitrate": 64000,
+          "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES"
+        },
+        {
+          "name": "🔊・Squad 4 Joueurs",
+          "type": "voice",
+          "topic": "",
+          "nsfw": false,
+          "userLimit": 4,
+          "bitrate": 64000,
+          "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES"
+        },
+        {
+          "name": "➕・Créer son salon (TempVoice)",
+          "type": "voice",
+          "topic": "Rejoignez pour créer automatiquement votre salon privé",
+          "nsfw": false,
+          "bitrate": 64000,
+          "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES"
+        }
+      ]
+    },
+    {
+      "name": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "channels": [
+        {
+          "name": "🛡️・logs-securite",
+          "type": "text",
+          "topic": "Logs anti-raid, anti-nuke et alertes de sécurité",
+          "nsfw": false,
+          "parent": "📋・LOGS SENTINEL (SÉCURITÉ)"
+        },
+        {
+          "name": "🔨・logs-moderation",
+          "type": "text",
+          "topic": "Logs des bans, kicks, mutes et avertissements",
+          "nsfw": false,
+          "parent": "📋・LOGS SENTINEL (SÉCURITÉ)"
+        },
+        {
+          "name": "💬・logs-messages",
+          "type": "text",
+          "topic": "Logs des messages supprimés et modifiés",
+          "nsfw": false,
+          "parent": "📋・LOGS SENTINEL (SÉCURITÉ)"
+        },
+        {
+          "name": "🔊・logs-vocaux",
+          "type": "text",
+          "topic": "Logs des connexions, déconnexions et déplacements vocaux",
+          "nsfw": false,
+          "parent": "📋・LOGS SENTINEL (SÉCURITÉ)"
+        },
+        {
+          "name": "📥・logs-membres",
+          "type": "text",
+          "topic": "Logs des arrivées et départs de membres",
+          "nsfw": false,
+          "parent": "📋・LOGS SENTINEL (SÉCURITÉ)"
+        },
+        {
+          "name": "⚙️・logs-serveur",
+          "type": "text",
+          "topic": "Logs des modifications de salons, rôles et paramètres",
+          "nsfw": false,
+          "parent": "📋・LOGS SENTINEL (SÉCURITÉ)"
+        }
+      ],
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [],
+          "deny": [
+            "VIEW_CHANNEL"
+          ],
+          "allowBitfield": "0",
+          "denyBitfield": "1024"
+        },
+        "👑 | Direction G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [],
+          "allowBitfield": "66560",
+          "denyBitfield": "0"
+        },
+        "💫 | Administrateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [],
+          "allowBitfield": "66560",
+          "denyBitfield": "0"
+        }
+      }
+    }
+  ],
+  "channels": [
+    {
+      "name": "👋・bienvenue",
+      "type": "text",
+      "topic": "Bienvenue sur le serveur officiel G4 Esport !",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES",
+            "ADD_REACTIONS"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2112"
+        }
+      },
+      "parent": "📌・ACCUEIL & INFORMATIONS",
+      "position": 0
+    },
+    {
+      "name": "📜・reglement",
+      "type": "text",
+      "topic": "Règlement général et conditions de la communauté",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "📌・ACCUEIL & INFORMATIONS",
+      "position": 1
+    },
+    {
+      "name": "📢・annonces-officielles",
+      "type": "announcement",
+      "topic": "Annonces majeures et communications G4",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "📌・ACCUEIL & INFORMATIONS",
+      "position": 2
+    },
+    {
+      "name": "🏆・palmares-et-trophees",
+      "type": "text",
+      "topic": "Palmarès officiel, titres et exploits esport G4",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "📌・ACCUEIL & INFORMATIONS",
+      "position": 3
+    },
+    {
+      "name": "🛒・boutique-et-sponsors",
+      "type": "text",
+      "topic": "Boutique officielle, merch et offres partenaires",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "📌・ACCUEIL & INFORMATIONS",
+      "position": 4
+    },
+    {
+      "name": "💬・staff-general",
+      "type": "text",
+      "topic": "Quartier général et discussions staff",
+      "nsfw": false,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 5
+    },
+    {
+      "name": "📢・annonces-staff",
+      "type": "text",
+      "topic": "Directives et informations internes pour l'équipe",
+      "nsfw": false,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 6
+    },
+    {
+      "name": "📅・reunions-et-planning",
+      "type": "text",
+      "topic": "Ordre du jour des réunions et plannings",
+      "nsfw": false,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 7
+    },
+    {
+      "name": "📁・comptes-rendus",
+      "type": "text",
+      "topic": "Archives des décisions et bilans de réunions",
+      "nsfw": false,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 8
+    },
+    {
+      "name": "🎫・tickets-support",
+      "type": "text",
+      "topic": "Gestion centralisée du support et litiges",
+      "nsfw": false,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 9
+    },
+    {
+      "name": "📊・inactivite-et-suivi",
+      "type": "text",
+      "topic": "Suivi du temps de jeu et de l'assiduité des joueurs",
+      "nsfw": false,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 10
+    },
+    {
+      "name": "🔊・QG Staff Vocal",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "bitrate": 64000,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 11
+    },
+    {
+      "name": "🔊・Bureau Direction",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "bitrate": 64000,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [],
+          "deny": [
+            "VIEW_CHANNEL",
+            "CONNECT"
+          ],
+          "allowBitfield": "0",
+          "denyBitfield": "1049600"
+        },
+        "👑 | Direction G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "CONNECT",
+            "SPEAK"
+          ],
+          "deny": [],
+          "allowBitfield": "3146752",
+          "denyBitfield": "0"
+        },
+        "💫 | Administrateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "CONNECT",
+            "SPEAK"
+          ],
+          "deny": [],
+          "allowBitfield": "3146752",
+          "denyBitfield": "0"
+        }
+      },
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 12
+    },
+    {
+      "name": "🔊・Salle de Réunion",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "bitrate": 64000,
+      "parent": "🛡️・ADMINISTRATION & STAFF",
+      "position": 13
+    },
+    {
+      "name": "📢・annonces-esport",
+      "type": "announcement",
+      "topic": "Annonces tournois, ligues et calendriers compétitifs",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "⚡・COMPÉTITION & ROSTERS",
+      "position": 14
+    },
+    {
+      "name": "📅・calendrier-matchs",
+      "type": "text",
+      "topic": "Horaires officiels des matchs, scrims et cups",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "⚡・COMPÉTITION & ROSTERS",
+      "position": 15
+    },
+    {
+      "name": "🎯・scrims-et-resultats",
+      "type": "text",
+      "topic": "Récapitulatif des scores et debriefs de scrims",
+      "nsfw": false,
+      "parent": "⚡・COMPÉTITION & ROSTERS",
+      "position": 16
+    },
+    {
+      "name": "🧠・tactiques-et-strats",
+      "type": "text",
+      "topic": "Analyses de maps, strats SnD, rotations Hardpoint",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [],
+          "deny": [
+            "VIEW_CHANNEL"
+          ],
+          "allowBitfield": "0",
+          "denyBitfield": "1024"
+        },
+        "⚡ | Joueur Roster G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "⚔️ | Roster Challenger": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "🎯 | Coach Esport": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "👑 | Capitaine Roster": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "👑 | Direction G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        }
+      },
+      "parent": "⚡・COMPÉTITION & ROSTERS",
+      "position": 17
+    },
+    {
+      "name": "🎥・vod-review-analyses",
+      "type": "text",
+      "topic": "Replay VODs, clips d'entraînement et points d'amélioration",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [],
+          "deny": [
+            "VIEW_CHANNEL"
+          ],
+          "allowBitfield": "0",
+          "denyBitfield": "1024"
+        },
+        "⚡ | Joueur Roster G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "⚔️ | Roster Challenger": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "🎯 | Coach Esport": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        },
+        "👑 | Direction G4": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ],
+          "deny": [],
+          "allowBitfield": "3072",
+          "denyBitfield": "0"
+        }
+      },
+      "parent": "⚡・COMPÉTITION & ROSTERS",
+      "position": 18
+    },
+    {
+      "name": "📋・recrutement-fa",
+      "type": "text",
+      "topic": "Dépôt des candidatures joueurs et recherche d'équipe",
+      "nsfw": false,
+      "parent": "⚡・COMPÉTITION & ROSTERS",
+      "position": 19
+    },
+    {
+      "name": "💬・hub-recherche-scrims",
+      "type": "text",
+      "topic": "Organisation et matchmaking des scrims CDL / Hardpoint",
+      "nsfw": false,
+      "parent": "⚔️・LOBBIES SCRIMS & MATCHS",
+      "position": 20
+    },
+    {
+      "name": "🔊・CDL Salle Alpha",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 4,
+      "bitrate": 64000,
+      "parent": "⚔️・LOBBIES SCRIMS & MATCHS",
+      "position": 21
+    },
+    {
+      "name": "🔊・CDL Salle Bravo",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 4,
+      "bitrate": 64000,
+      "parent": "⚔️・LOBBIES SCRIMS & MATCHS",
+      "position": 22
+    },
+    {
+      "name": "🔊・CDL Salle Charlie",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 4,
+      "bitrate": 64000,
+      "parent": "⚔️・LOBBIES SCRIMS & MATCHS",
+      "position": 23
+    },
+    {
+      "name": "🔊・Salle de Coaching",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "bitrate": 64000,
+      "parent": "⚔️・LOBBIES SCRIMS & MATCHS",
+      "position": 24
+    },
+    {
+      "name": "💬・general-8s",
+      "type": "text",
+      "topic": "Chat général des 8s et pick des capitaines",
+      "nsfw": false,
+      "parent": "🏟️・LADDER 8s COMPETITIVE",
+      "position": 25
+    },
+    {
+      "name": "⚔️・recherche-8s",
+      "type": "text",
+      "topic": "Trouver des joueurs et composer les lobbies 8s",
+      "nsfw": false,
+      "parent": "🏟️・LADDER 8s COMPETITIVE",
+      "position": 26
+    },
+    {
+      "name": "📊・classement-8s",
+      "type": "text",
+      "topic": "Leaderboard, MMR et statistiques du ladder 8s",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "🏟️・LADDER 8s COMPETITIVE",
+      "position": 27
+    },
+    {
+      "name": "📜・reglement-8s",
+      "type": "text",
+      "topic": "Règles officielles du mode 8s et bans CDL",
+      "nsfw": false,
+      "permissionOverwrites": {
+        "everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY"
+          ],
+          "deny": [
+            "SEND_MESSAGES"
+          ],
+          "allowBitfield": "66560",
+          "denyBitfield": "2048"
+        }
+      },
+      "parent": "🏟️・LADDER 8s COMPETITIVE",
+      "position": 28
+    },
+    {
+      "name": "🔊・Lobby 8s Alpha",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 4,
+      "bitrate": 64000,
+      "parent": "🏟️・LADDER 8s COMPETITIVE",
+      "position": 29
+    },
+    {
+      "name": "🔊・Lobby 8s Bravo",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 4,
+      "bitrate": 64000,
+      "parent": "🏟️・LADDER 8s COMPETITIVE",
+      "position": 30
+    },
+    {
+      "name": "💬・general-chat",
+      "type": "text",
+      "topic": "Salon textuel principal pour tous les membres",
+      "nsfw": false,
+      "parent": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "position": 31
+    },
+    {
+      "name": "🎬・clips-et-highlights",
+      "type": "text",
+      "topic": "Partage de vos meilleures actions et clutchs",
+      "nsfw": false,
+      "parent": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "position": 32
+    },
+    {
+      "name": "🖥️・setups-et-configs",
+      "type": "text",
+      "topic": "Photos de vos bureaux, claviers, manettes et astuces PC",
+      "nsfw": false,
+      "parent": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "position": 33
+    },
+    {
+      "name": "💡・boite-a-idees",
+      "type": "text",
+      "topic": "Suggestions pour améliorer le serveur et la structure",
+      "nsfw": false,
+      "parent": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "position": 34
+    },
+    {
+      "name": "🎮・warzone-discussion",
+      "type": "text",
+      "topic": "Espace d'échange Battle Royale Warzone",
+      "nsfw": false,
+      "parent": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "position": 35
+    },
+    {
+      "name": "⚽・rocket-league-chat",
+      "type": "text",
+      "topic": "Espace d'échange Rocket League",
+      "nsfw": false,
+      "parent": "💬・COMMUNAUTÉ & MULTIGAMING",
+      "position": 36
+    },
+    {
+      "name": "🔊・Lounge Communautaire",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "bitrate": 64000,
+      "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES",
+      "position": 37
+    },
+    {
+      "name": "🔊・Duo 1",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 2,
+      "bitrate": 64000,
+      "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES",
+      "position": 38
+    },
+    {
+      "name": "🔊・Duo 2",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 2,
+      "bitrate": 64000,
+      "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES",
+      "position": 39
+    },
+    {
+      "name": "🔊・Squad 4 Joueurs",
+      "type": "voice",
+      "topic": "",
+      "nsfw": false,
+      "userLimit": 4,
+      "bitrate": 64000,
+      "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES",
+      "position": 40
+    },
+    {
+      "name": "➕・Créer son salon (TempVoice)",
+      "type": "voice",
+      "topic": "Rejoignez pour créer automatiquement votre salon privé",
+      "nsfw": false,
+      "bitrate": 64000,
+      "parent": "🔊・SALONS VOCAUX COMMUNAUTAIRES",
+      "position": 41
+    },
+    {
+      "name": "🛡️・logs-securite",
+      "type": "text",
+      "topic": "Logs anti-raid, anti-nuke et alertes de sécurité",
+      "nsfw": false,
+      "parent": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "position": 42
+    },
+    {
+      "name": "🔨・logs-moderation",
+      "type": "text",
+      "topic": "Logs des bans, kicks, mutes et avertissements",
+      "nsfw": false,
+      "parent": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "position": 43
+    },
+    {
+      "name": "💬・logs-messages",
+      "type": "text",
+      "topic": "Logs des messages supprimés et modifiés",
+      "nsfw": false,
+      "parent": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "position": 44
+    },
+    {
+      "name": "🔊・logs-vocaux",
+      "type": "text",
+      "topic": "Logs des connexions, déconnexions et déplacements vocaux",
+      "nsfw": false,
+      "parent": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "position": 45
+    },
+    {
+      "name": "📥・logs-membres",
+      "type": "text",
+      "topic": "Logs des arrivées et départs de membres",
+      "nsfw": false,
+      "parent": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "position": 46
+    },
+    {
+      "name": "⚙️・logs-serveur",
+      "type": "text",
+      "topic": "Logs des modifications de salons, rôles et paramètres",
+      "nsfw": false,
+      "parent": "📋・LOGS SENTINEL (SÉCURITÉ)",
+      "position": 47
+    }
+  ]
+}

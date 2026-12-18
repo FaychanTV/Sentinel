@@ -1,0 +1,923 @@
+================================================================================
+DOCUMENTATION TECHNIQUE DU PROJET : SENTINEL BOT (DISCORD.JS V14)
+FICHIER DE CONTEXTE EXHAUSTIF POUR IA ET INGÉNIERIE LOGICIELLE
+================================================================================
+Date de génération : Octobre 2026
+Projet : Sentinel (Gayr's Umbra) - Multi-Instance Discord Security & Management Engine
+Point d'entrée principal : index.js
+
+
+================================================================================
+1. VUE D'ENSEMBLE ET OBJECTIF
+================================================================================
+
+1.1 TYPE DE BOT ET OBJECTIF PRINCIPAL
+Sentinel (historiquement rattaché à l'écosystème Gayr's Umbra) est un bot Discord d'entreprise hautement modulaire, conçu pour la sécurité avancée, la modération hiérarchique, l'administration de communautés, le ticketing multi-catégories, la gestion des salons vocaux temporaires (TempVoice) et de rôles, ainsi que la synchronisation d'abonnements tiers (Sellauth / E-commerce).
+
+Le bot est architecturé pour supporter le multi-instance dynamique (hébergement simultané de plusieurs tokens Discord au sein du même runtime Node.js), avec contrôle via une API locale Express et un Process Manager CLI écrit en Go.
+
+Ses domaines fonctionnels majeurs sont :
+1. Sécurité & Anti-Raid / Anti-Nuke :
+   - Surveillance en temps réel des actions dangereuses (créations/suppressions massives de salons, rôles, expulsions, bannissements, ajouts de bots non autorisés).
+   - Anti-Spam de messages identiques consécutifs avec fenêtres glissantes en RAM.
+   - Anti-Mass-Mention (détection et sanction automatique des pings de masse).
+   - Anti-Link intelligent (mode strict, mode permissif avec liste blanche ou préfixes autorisés).
+   - Honeypot (salon piège anti-hack et token-grabber avec auto-clear périodique et expulsion immédiate des comptes compromis).
+2. Modération & Système de Permissions Dynamiques Hiérarchiques :
+   - Niveaux de permissions personnalisables par serveur (priorité numérique de 0 à 100+).
+   - Héritage cumulatif ascendant des commandes (un niveau supérieur hérite automatiquement des droits des niveaux inférieurs).
+   - Protection contre le ciblage hiérarchique : un modérateur ne peut sanctionner (ban, kick, mute, nick, drag) qu'un membre ayant un niveau strictement inférieur au sien. Le propriétaire du serveur et les Administrateurs natifs possèdent une immunité absolue.
+3. Système de Tickets Modulaire V2 :
+   - Création via boutons persistants ou menus déroulants avec conditions générales (CGU) et formulaires modaux personnalisés (UserInfo).
+   - Cycle de vie complet : prise en charge (claim), renommage dynamique, fermeture, miroir textuel, archivage et transcriptions.
+   - Panneau d'administration interactif complet pour configurer catégories, rôles support, limites et messages d'accueil.
+4. Salons Vocaux Temporaires (TempVoice) & Vocaux de Rôle :
+   - Salons éphémères "Join to Create" avec attribution automatique de propriété au créateur.
+   - Panneau de contrôle interactif complet déployé dans le salon textuel du vocal (verrouillage, masquage, limite d'utilisateurs, renommage, bitrate, région RTC, mode conférence avec mute forcé, transfert de propriété, expulsion, liste blanche/noire, sauvegarde de presets personnalisés).
+   - Synchronisation automatique des salons vocaux de rôles (attribués automatiquement aux membres possédant certains grades).
+5. Sauvegarde & Déploiement de Serveurs par Schéma JSON (Templates) :
+   - Exportation intégrale de la structure d'un serveur Discord (catégories, salons textuels/vocaux, permissions, rôles).
+   - Reconstruction automatique d'un serveur à partir d'un fichier JSON, avec quotas selon le plan d'abonnement (Free: 3 templates, Premium/Gold: 10 templates).
+6. Monétisation & Gestion des Abonnements (Sellauth) :
+   - Serveur Webhook Express validant les signatures cryptographiques HMAC-SHA256 de Sellauth.
+   - Attribution et révocation automatiques des rôles Discord (Free, Premium, Gold).
+   - Tâche Cron pour retirer les rôles aux abonnements expirés dans SQLite.
+   - Système de "Lifetime Grants" JSON (dérogations d'accès à vie prioritaires).
+7. Moteur Graphique Canvas & Statistiques :
+   - Cartes de bienvenue générées à la volée avec avatar, nom, dégradés néon et effets graphiques (@napi-rs/canvas).
+   - Suivi quotidien du volume de messages et du temps passé en vocal par salon et par membre, avec rendu graphique de cartes de statistiques haute définition.
+8. Archivage Local des Utilisateurs :
+   - Téléchargement et archivage asynchrone des profils Discord (avatars, bannières, métadonnées JSON, historique de pseudos) dans un dossier dédié (`SITE/data/users/` ou `USER_ARCHIVE_DIR`).
+
+1.2 FONCTIONNEMENT GLOBAL DU POINT DE VUE UTILISATEUR
+- Pour un membre ordinaire :
+  * Accueil dynamique avec bannière Canvas personnalisée dès l'arrivée sur le serveur.
+  * Accès aux salons vocaux temporaires : rejoindre un salon "Créer salon" génère instantanément son propre salon vocal privé avec un message de contrôle interactif.
+  * Création de tickets : clic sur le bouton du salon support, acceptation des CGU, remplissage éventuel d'un formulaire et obtention d'un canal privé avec le staff.
+  * Règlements interactifs et auto-rôles : choix de ses rôles via boutons ou menus déroulants sous les annonces.
+  * Consultation de ses statistiques d'activité via la commande `+stats` avec affichage d'une carte graphique stylisée.
+- Pour un membre du staff / modérateur :
+  * Exécution de commandes rapides avec le préfixe configuré (`+clear`, `+muteall`, `+moveall`, `+drag`, `+lock`, `+nick`, `+snipe`, `+logs`).
+  * Panneau de sanctions interactif pour avertir, expulser, muter ou bannir un utilisateur sans taper de ligne de commande.
+  * Respect strict de la hiérarchie : impossibilité d'agir contre un membre de rang égal ou supérieur.
+- Pour l'administrateur / propriétaire :
+  * Hub central `/botconfig` sous forme d'interface interactive en composants Discord (sans commande texte complexe) permettant de régler l'Anti-Nuke, l'Anti-Spam, les logs, le thème visuel, les rôles, les salons compteurs et les permissions.
+  * Gestion complète des templates via `/template` (sauvegarder, charger, télécharger en JSON).
+
+
+================================================================================
+2. STACK TECHNIQUE ET DÉPENDANCES
+================================================================================
+
+2.1 ENVIRONNEMENT D'EXÉCUTION ET NORMES
+- Moteur d'exécution : Node.js (version recommandée >= 18.x ou 20.x LTS, testé sur Windows / Linux VPS).
+- Module System : CommonJS (`require` / `module.exports`, 'use strict' activé sur chaque fichier).
+- Langage : JavaScript moderne (ES2022+ avec classes, Promises, async/await, optional chaining `?.`, nullish coalescing `??`).
+- Outil compagnon : Go (Golang) pour le CLI Process Manager (`dashboard/main.go`).
+
+2.2 DÉPENDANCES PRINCIPALES (package.json)
+- `discord.js` (^14.27.0) :
+  Bibliothèque officielle pour interagir avec la Gateway WebSocket et l'API REST v10 de Discord.
+- `@napi-rs/canvas` (^1.0.2) :
+  Bindings natifs haute performance pour Canvas / Skia en Rust, utilisé pour dessiner les bannières de bienvenue (Welcome Cards) et les cartes de statistiques (Statsbot-like).
+- `better-sqlite3` (^12.11.1) :
+  Driver synchrone et ultra-rapide pour bases de données SQLite locales. Utilisé pour :
+  * Les abonnements Sellauth (`data/subscriptions.db`).
+  * Le cache local des panneaux interactifs et règlements (`data/autoroles.db`).
+- `mysql2` (^3.23.1) :
+  Client MySQL / MariaDB avec support des requêtes préparées et promesses (`mysql2/promise`). Utilisé pour la persistance globale partagée (guild_settings, tickets, templates, custom_permissions, stats quotidiennes, grades).
+- `express` (^5.2.1) :
+  Framework HTTP minimaliste servant à :
+  * Réceptionner les webhooks Sellauth sur le port 3000 (`/webhook/sellauth`).
+  * Exposer l'API locale de monitoring et gestion dynamique des bots sur le port 4000 (`/status`, `/add-bot`).
+- `dotenv` (^17.4.2) :
+  Chargeur de variables d'environnement depuis le fichier `.env`.
+- `node-cron` (^4.6.0) :
+  Planificateur de tâches CRON (gestion de la révocation automatique des abonnements chaque minute).
+- `ssh2` (^1.17.0) :
+  Client SSH / SFTP utilisé pour la synchronisation automatique et chiffrée des fichiers de logs vers un serveur distant sécurisé.
+- `discord-logs` (^2.2.1) :
+  Extension Discord.js émettant des événements de logs détaillés.
+- `cli-progress` (^3.12.0) :
+  Barre de progression en console lors de séquences de chargement batch.
+
+2.3 SCRIPTS DE LANCEMENT ET BUILD
+Défini dans `package.json` :
+- `npm run dev` : Lance le bot avec le flag `--dev` (`node index.js --dev`). Active les logs de débogage avancés et le gateway debug.
+- `npm run prod` : Lance le bot avec le flag `--prod` (`node index.js --prod`).
+- `npm run deploy` : Exécute `deploy-commands.js` pour déployer manuellement les commandes slash auprès de l'API Discord.
+- `start_manager.bat` : Script batch Windows pour démarrer le Sentinel CLI Process Manager en Go (`dashboard/sentinel-manager.exe`).
+
+
+================================================================================
+3. ARBORESCENCE DU PROJET
+================================================================================
+(Exclusion stricte de : node_modules, .git, logs, dist, build, .env)
+
+sentinel/
+├── .gitignore
+├── deploy-commands.js              # Script de déploiement REST manuel des slash-commands
+├── index.js                        # Point d'entrée principal & séquence bootstrap ordonnée
+├── package.json                    # Métadonnées, scripts et dépendances
+├── package-lock.json
+├── scan_duplicates.js              # Analyse statique pour détecter les doublons de customId
+├── start_manager.bat               # Lanceur batch Windows du CLI Process Manager Go
+├── updatePanels.js                 # Script standalone de mise à jour des panneaux Discord
+├── autre/
+│   ├── etat_des_lieux_architecture.txt  # Audit technique historique
+│   ├── gayrs_umbra.sql             # Dump SQL des tables MySQL
+│   └── image-removebg-preview.png  # Asset graphique
+├── dashboard/                      # Gestionnaire de processus externe (Go)
+│   ├── go.mod
+│   ├── go.sum
+│   ├── main.go                     # Code source Go du Sentinel CLI Process Manager
+│   ├── sentinel-dashboard.exe
+│   └── sentinel-manager.exe        # Binaire exécutable compilé
+├── data/                           # Bases de données SQLite et persistance locale
+│   ├── autoroles.db                # SQLite pour panneaux de rôles interactifs
+│   ├── subscriptions.db            # SQLite pour abonnements Sellauth
+│   └── lifetime_grants.json        # Attributions manuelles d'abonnements à vie
+├── emoji_cus/                      # Emojis personnalisés à uploader sur Discord
+│   └── My_emoji/
+│       ├── 5172-staff-lightblue.png
+│       ├── 56137-blackowner-ids.png
+│       ├── 60385-staff.png
+│       ├── 6727-black-staff-badge.png
+│       ├── 6878-staff.png
+│       ├── 7232-rules.png
+│       ├── 7576-admin-grey.png
+│       ├── 8107-admin-badge-blue.png
+│       ├── 8726-litebluemodshield.png
+│       ├── 8965-vsl-ticket.png
+│       ├── 9183-shoppingcart.png
+│       └── 9796-verified.png
+├── json/                           # Fichiers de configuration & modèles par défaut
+│   ├── config.json                 # Configuration par défaut du bot (prefix, tickets)
+│   ├── features.json               # Matrice des Feature Flags modulaires
+│   ├── lifetime_grants.json        # Grants à vie (copie de référence)
+│   └── templates/                  # Schémas JSON de serveurs sauvegardés
+│       ├── akatsuki__comeback_template.json
+│       ├── czen_template.json
+│       ├── czen2.json
+│       ├── minecraft_template.json
+│       ├── template-akatsuki.json
+│       └── template-gary's Umbra.json
+└── src/                            # Code source Node.js principal
+    ├── client.js                   # Fabrique d'instance Discord.Client avec Intents et Partials
+    ├── config.js                   # Alias racine vers src/config/index.js
+    ├── shared.js                   # Conteneurs de mémoire partagée (Maps, Sets anti-boucles)
+    ├── asset/
+    │   └── asset_01.jpg            # Image de fond par défaut pour les rendus Canvas
+    ├── commands/                   # Définitions des commandes Slash Discord
+    │   ├── botconfig.js            # Commande Slash /botconfig (Hub d'administration)
+    │   ├── grantplan.js            # Commande Slash /grantplan (Gestion des abonnements à vie)
+    │   ├── help.js                 # Commande Slash /help (Centre d'aide interactif)
+    │   ├── index.js                # Chargeur dynamique des commandes Slash
+    │   ├── permissions.js          # Commande & Moteur des permissions dynamiques hiérarchiques
+    │   ├── recrutement.js          # Logique de recrutement et candidatures staff
+    │   ├── template.js             # Commande Slash /template (Export/Import serveur JSON)
+    │   ├── tickets.js              # Commande / Passerelle vers la feature Tickets V2
+    │   ├── botconfig/
+    │   │   ├── generators.js       # Générateurs d'UI (Embeds, Rows, Modals) pour le hub botconfig
+    │   │   ├── handlers.js         # Gestionnaires d'interactions (boutons, selects, modals)
+    │   │   └── index.js            # Point d'entrée du sous-module botconfig
+    │   ├── recrutement/
+    │   │   ├── buttons.js          # Gestionnaires de boutons de recrutement
+    │   │   ├── index.js            # Hub du module recrutement
+    │   │   ├── modals.js           # Formulaires de candidature
+    │   │   └── selects.js          # Menus déroulants de sélection de candidatures
+    │   ├── template/
+    │   │   ├── exportHelper.js     # Moteur d'exportation de serveur Discord vers JSON
+    │   │   └── loadHelper.js       # Moteur de reconstruction d'un serveur depuis un JSON
+    │   └── tickets/
+    │       ├── addRemove.js        # Ajout/Retrait d'utilisateurs dans un ticket
+    │       ├── claim.js            # Prise en charge d'un ticket par un membre du staff
+    │       ├── close.js            # Clôture et suppression programmée d'un ticket
+    │       ├── configPanel.js      # Passerelle vers le panneau de configuration tickets
+    │       ├── counters.js         # Calcul des compteurs de tickets
+    │       ├── create.js           # Création de salons tickets avec permissions dédiées
+    │       ├── options.js          # Options et réglages individuels de tickets
+    │       ├── rename.js           # Renommage interactif de tickets
+    │       └── userInfo.js         # Gestion des formulaires de renseignements préalables
+    ├── config/
+    │   ├── features.js             # Gestionnaire de feature flags (arbre d'activation ON/OFF)
+    │   └── index.js                # Centralisation de la configuration (.env + json/config.json)
+    ├── core/
+    │   └── router/
+    │       ├── ComponentRouter.js  # Routeur moderne centralisé pour customId (action:target)
+    │       └── index.js            # Singleton du routeur de composants
+    ├── data/                       # Couche d'accès aux données (DAO & Pools)
+    │   ├── autoroles.db.js         # DAO des panneaux de rôles interactifs (MySQL + SQLite)
+    │   ├── db.js                   # Pool de connexions MySQL et auto-création des tables
+    │   ├── grades.db.js            # DAO des packages de grades et rôles liés dans MariaDB
+    │   ├── subscriptionsDb.js      # DAO SQLite des abonnements Sellauth
+    │   └── tickets.db.js           # DAO MySQL pour la persistance des tickets
+    ├── events/                     # Écouteurs d'événements de la Gateway Discord
+    │   ├── antiNuke.js             # Surveillance des bans, kicks, suppressions de salons/rôles
+    │   ├── antiWebhook.js          # Détection et neutralisation des webhooks malveillants
+    │   ├── channelUpdate.js        # Détection de modifications non autorisées de salons
+    │   ├── guildCreate.js          # Initialisation automatique lors de l'ajout du bot sur un serveur
+    │   ├── guildMemberAdd.js       # Accueil Canvas, Auto-Role, synchro abonnements & archivage
+    │   ├── guildMemberRemove.js    # Logs de départs et décrémentation des compteurs
+    │   ├── guildMemberUpdate.js    # Surveillance des changements de rôles et détection boosters
+    │   ├── index.js                # Chargeur dynamique de tous les écouteurs d'événements
+    │   ├── interactionCreate.js    # Dispatcher principal des commandes slash, boutons, modales
+    │   ├── messageCreate.js        # Détection de préfixe (+), anti-spam, honeypot, anti-mentions
+    │   ├── messageDelete.js        # Sauvegarde pour le Snipe et enregistrement des logs de suppression
+    │   ├── messageUpdate.js        # Détection d'éditions malveillantes (anti-lien, logs d'édition)
+    │   ├── presenceUpdate.js       # Détection des changements de statut (vocal, streaming, jeu)
+    │   ├── ready.js                # Séquence de synchronisation globale au démarrage du bot
+    │   ├── roleUpdate.js           # Surveillance des permissions de rôles modifiées
+    │   ├── userUpdate.js           # Surveillance des changements de pseudo, tag, avatar
+    │   └── voiceStateUpdate.js     # Gestionnaire central des salons TempVoice & Vocaux de rôle
+    ├── features/                   # Modules métiers indépendants et découplés
+    │   ├── antiMassMention.js      # Moteur de protection contre les pings de masse
+    │   ├── autoroles/
+    │   │   └── interactiveAutoroles.service.js  # Service des panneaux de rôles / règlements
+    │   ├── honeypot/
+    │   │   └── honeypot.service.js # Service du salon piège anti-hack et token-grabbers
+    │   ├── stats/
+    │   │   ├── stats.canvas.js     # Moteur graphique Canvas pour les cartes de stats
+    │   │   └── stats.service.js    # Service de suivi d'activité (messages et secondes vocal)
+    │   └── tickets/                # Architecture modulaire V2 des tickets
+    │       ├── index.js            # Enregistrement des routes dans ComponentRouter
+    │       ├── interactions/
+    │       │   ├── ticketButtons.js            # Gestionnaires des boutons tickets
+    │       │   └── ticketConfigInteractions.js # Interactions du panneau de config admin
+    │       ├── services/
+    │       │   ├── ticketCreate.service.js     # Logique de création de salon et permissions
+    │       │   └── ticketLifecycle.service.js  # Logique de fermeture, claim et renommage
+    │       └── ui/
+    │           ├── adminPanels.js  # Générateurs d'UI pour la configuration des tickets
+    │           └── publicPanel.js  # Générateur du panneau public de création de ticket
+    ├── handlers/                   # Routeurs de second niveau pour interactions
+    │   ├── button.js               # Dispatcher d'interactions de boutons
+    │   ├── index.js                # Index exportant les handlers
+    │   ├── modal.js                # Dispatcher de soumissions de modales
+    │   ├── selectMenu.js           # Dispatcher de menus déroulants
+    │   └── slashCommand.js         # Contrôleur d'exécution des commandes Slash avec permissions
+    ├── jobs/                       # Tâches d'arrière-plan et crons
+    │   ├── designer-apply.job.js   # Surveillance MySQL (30s) pour synchronisation site externe PHP
+    │   ├── statChannelsCron.js     # Mise à jour des noms des salons vocaux de stats (1 min)
+    │   └── subscriptionCron.js     # Révocation automatique des abonnements Sellauth expirés
+    ├── prefixCommands/             # Moteur de commandes par préfixe texte (+)
+    │   ├── index.js                # Chargeur et routeur de commandes préfixées
+    │   ├── snipeManager.js         # Gestionnaire de mémoire vive pour la commande +snipe
+    │   └── commands/               # Implémentations des commandes texte
+    │       ├── clear.js            # Purge de messages (+clear <nombre> [@user])
+    │       ├── drag.js             # Déplacement forcé d'un membre en vocal (+drag @user)
+    │       ├── find.js             # Localisation d'un membre dans les salons vocaux (+find @user)
+    │       ├── lock.js             # Verrouillage d'un salon textuel (+lock [salon])
+    │       ├── lockall.js          # Verrouillage global de tous les salons textuels
+    │       ├── logs.js             # Recherche et filtrage dans les logs système (+logs)
+    │       ├── moveall.js          # Déplacement de masse des utilisateurs vocaux
+    │       ├── muteall.js          # Mute serveur de tous les membres d'un salon vocal
+    │       ├── nick.js             # Changement du pseudonyme d'un membre (+nick @user <nom>)
+    │       ├── say.js              # Envoi d'un message par le bot (+say <texte>)
+    │       ├── snipe.js            # Récupération du dernier message supprimé
+    │       ├── stats.js            # Rendu Canvas des statistiques d'un membre
+    │       ├── topstats.js         # Classement des membres les plus actifs (texte & vocal)
+    │       └── view.js             # Masquage/Affichage d'un salon textuel (+view / +unview)
+    ├── server/                     # Serveurs HTTP intégrés (Express)
+    │   ├── dashboardApi.js         # API REST locale (Port 4000) pour statut et injection de bots
+    │   └── webhook.js              # Serveur Webhook Sellauth (Port 3000) avec vérification HMAC
+    ├── services/                   # Services transversaux
+    │   ├── grade.service.js        # Gestion des attributions de packages de rôles (Grades)
+    │   ├── massRole.service.js     # Attribution ou retrait de rôle en masse à tous les membres
+    │   └── userArchiver.service.js # Téléchargement et archivage des profils utilisateurs Discord
+    └── utils/                      # Utilitaires, Helpers et Caches
+        ├── antiCrash.js            # Gestionnaire global d'exceptions (uncaughtException, unhandledRejection)
+        ├── antiLink.js             # Analyseur d'URL et filtrage de liens Discord / malveillants
+        ├── antiNukeTracker.js      # Tracker en mémoire des actions glissantes anti-raid
+        ├── antiSpamTracker.js      # Tracker de messages identiques consécutifs
+        ├── botPermissions.js       # Vérification des permissions Discord du bot lui-même
+        ├── canvasGenerator.js      # Moteur Canvas pour la génération de la bannière de bienvenue
+        ├── channelResolver.js      # Résolution de salons Discord par comportement (behavior) ou nom
+        ├── deployCommands.js       # Déploiement programmatique des commandes slash par client
+        ├── embedFactory.js         # Fabrique d'embeds standardisés au thème Sentinel
+        ├── emojiUploader.js        # Upload automatique des emojis personnalisés du dossier emoji_cus
+        ├── fileLogger.js           # Journalisation locale dans des fichiers horodatés avec rotation
+        ├── guildSettingsCache.js   # Cache mémoire L1 synchronisé avec la table MySQL guild_settings
+        ├── hierarchyCheck.js       # Moteur de comparaison des priorités hiérarchiques
+        ├── index.js                # Centralisation des utilitaires
+        ├── interactionHelper.js    # Réponses standardisées (safeReply, safeError, safeSuccess)
+        ├── logger.js               # Moteur de logs sécurisé avec HMAC SHA-256 et synchronisation SFTP
+        ├── networkWatcher.js       # Surveillance de la connectivité réseau et reconnexion passerelle
+        ├── permissions.js          # Vérification des autorisations de commandes (MySQL / Legacy)
+        ├── progressBar.js          # Générateur textuel de barres de progression
+        ├── roleQueue.js            # File d'attente asynchrone d'attribution de rôles anti-rate-limit
+        ├── roleVoiceSync.js        # Synchronisation des salons vocaux réservés à des rôles
+        ├── sanctionManager.js      # Point d'entrée du gestionnaire de sanctions
+        ├── statChannelsManager.js  # Moteur de mise à jour des salons compteurs vocaux
+        ├── subscriptionResolver.js # Résolution des niveaux d'abonnement (Grants, Rôles, MySQL)
+        ├── systemLogger.js         # Envoi d'alertes de sécurité dans les salons de logs Discord
+        ├── tempVoiceManager.js     # Passerelle vers le sous-module tempVoice
+        ├── theme.js                # Palette de couleurs et constantes visuelles
+        ├── ticketConfig.js         # Helpers de lecture et écriture de la configuration tickets
+        ├── sanctions/
+        │   ├── handlers.js         # Logique d'application des sanctions (ban, kick, mute, warn)
+        │   ├── index.js
+        │   └── panelEmbed.js       # Génération de l'embed du panneau de sanctions
+        └── tempVoice/
+            ├── activeChannels.js   # Suivi et persistance MySQL des salons vocaux temporaires actifs
+            ├── index.js
+            ├── panelEmbed.js       # Rendu de l'embed et des boutons du panneau de contrôle vocal
+            ├── panelHandlers.js    # Logique exhaustive des 15+ boutons de contrôle vocal
+            └── presetDb.js         # Sauvegarde et chargement des presets vocaux personnalisés
+
+
+================================================================================
+4. FLUX D'EXÉCUTION ET ARCHITECTURE
+================================================================================
+
+4.1 POINT D'ENTRÉE ET SÉQUENCE DE BOOTSTRAP (index.js)
+Au lancement (`node index.js`), le script exécute une fonction asynchrone `bootstrap()` structurée en 8 étapes successives coordonnées avec le gestionnaire de Feature Flags (`src/config/features.js`) :
+
+1. Initialisation de la Session de Journalisation Sécurisée :
+   Appel de `initLogSession()`. Génération d'une clé de session et d'un HMAC SHA-256 pour sceller l'intégrité des logs locaux et distants.
+2. Affichage des Feature Flags :
+   `flags.printTree()` affiche dans la console l'état d'activation des modules déclarés dans `json/features.json`.
+3. Initialisation Système & Anti-Crash :
+   Si `system.antiCrash` est activé, `initAntiCrash()` installe des listeners sur `process.on('unhandledRejection')` et `process.on('uncaughtException')` pour intercepter les erreurs sans tuer le processus Node.js, tout en consignant les détails techniques.
+4. Initialisation des Bases de Données :
+   - SQLite : `initSubscriptionsDb()` ouvre `data/subscriptions.db` et s'assure que la table `subscriptions` existe.
+   - MySQL : `dbPool.initDatabase()` établit une connexion de test via le pool `mysql2/promise` et crée automatiquement les 10+ tables requises si elles sont absentes.
+5. Vérification Réseau :
+   Si `network.internetCheck` est activé, un ping DNS/TCP teste la joignabilité d'Internet. Si le réseau est indisponible, le bot passe en mode recherche cyclique (boucle 10s).
+6. Boucle de Démarrage Multi-Instances (Discord Clients) :
+   Pour chaque token listé dans `config.tokens` (issu de `DISCORD_TOKENS` dans `.env`, séparé par des virgules) :
+   a. Instanciation d'un `Client` Discord avec les Intents et Partials nécessaires.
+   b. Enregistrement des événements via `registerAllEvents(client)`.
+   c. Chargement des commandes Slash via `loadAllCommands(client)`.
+   d. Démarrage des daemons associés à l'instance :
+      - `startDesignerJob(client)` (polling MySQL 30s).
+      - `startStatChannelsCron(client)` (mise à jour des compteurs vocaux 1 min).
+      - `startSubscriptionCron(client)` (révocation des abonnements expirés 1 min).
+      - `startVoiceXpTick(client)` & `startCompetitiveSyncCron(client)` (tracking XP vocal).
+   e. Initialisation du `networkWatcher` pour l'instance.
+   f. Connexion au Gateway Discord via `client.login(token)`.
+   g. Attente de l'événement `ClientReady`, puis exécution de `onClientReady(client)`.
+7. Démarrage des Serveurs Express :
+   - Webhook Sellauth : écoute sur le port configuré (défaut 3000) pour traiter les commandes complétées.
+   - Dashboard API : écoute sur le port 4000 (accessible uniquement depuis 127.0.0.1) pour permettre au CLI Go de surveiller l'état et d'ajouter de nouveaux tokens à chaud.
+8. Synchronisation SFTP & Graceful Shutdown :
+   - `startAutoSync(60000)` planifie une synchronisation SFTP périodique des fichiers de logs vers le serveur distant sécurisé.
+   - Enregistrement des gestionnaires de signaux `SIGINT` et `SIGTERM` pour fermer proprement les clients Discord, arrêter les crons, clore le pool MySQL et flushed les logs.
+
+4.2 CYCLE DE VIE DE L'ÉVÉNEMENT READY (src/events/ready.js)
+Dès qu'un client Discord devient prêt (`onClientReady`) :
+1. Fetching des membres : Chargement en cache mémoire de tous les membres des serveurs connectés (`guild.members.fetch()`).
+2. Cache L1 : Initialisation du cache des paramètres de guilde (`initCache()`) qui charge la colonne `template_content` de la table MySQL `guild_settings`.
+3. Abonnements : Synchronisation des abonnements et réconciliation des rôles d'abonnements pour chaque serveur (`syncAllUserSubscriptionRoles()`).
+4. Salons TempVoice actifs : Restauration de l'état des salons vocaux temporaires actifs depuis la table MySQL `temp_active_channels`.
+5. Vocaux de rôle : Synchronisation des permissions pour les salons vocaux associés à des rôles (`syncGuildVoiceChannels()`).
+6. Présence Discord : Définition de l'activité (`Watching la sécurité | /help`) et du statut `online`.
+7. Panneaux de Sanctions : Détection et déploiement automatique des panneaux de sanctions manquants dans les salons configurés.
+8. Emojis personnalisés : Vérification et upload automatique des icônes locales du dossier `emoji_cus/` sur le serveur d'emojis dédié.
+9. Commandes Slash : Si `DEPLOY_SLASH=true`, exécution de `deployCommands()` qui purge d'abord les commandes locales sur le serveur spécifié pour éliminer tout doublon, puis enregistre les commandes globales.
+10. Honeypot : Nettoyage initial et programmation de l'auto-clear toutes les 10 minutes pour tous les salons pièges.
+
+4.3 ROUTAGE ET FLUX D'UNE INTERACTION (src/events/interactionCreate.js)
+Lorsqu'une interaction parvient depuis la Gateway Discord :
+1. Mesure du temps et extraction de l'utilisateur / salon.
+2. Anti-Spam RAM : Un cooldown de 1500 ms est imposé par utilisateur. Tout spam renvoie immédiatement un message éphémère d'attente.
+3. Aiguillage selon le type d'interaction :
+   - `isChatInputCommand()` :
+     * Transmission à `src/handlers/slashCommand.js`.
+     * Vérification des permissions par commande via `hasCommandPermission()`.
+     * Exécution de `command.execute(interaction, client)`.
+   - `isButton()`, `isAnySelectMenu()`, `isModalSubmit()` :
+     * Étape prioritaire : Le composant est soumis au routeur moderne centralisé `ComponentRouter` (`src/core/router/`).
+     * Si une route correspond au pattern (ex: `ticket:create`, `ticket:close`, regex ou préfixe) :
+       - Contrôle de permission automatique si requis (ex: `PermissionFlagsBits.Administrator`).
+       - Acquittement automatique anti-timeout (`deferReply` éphémère ou standard, ou `deferUpdate`).
+       - Exécution du handler associé.
+     * Si aucune route ne matche (`handled === false`) :
+       - Bascule sur les routeurs historiques `buttonHandler`, `selectMenuHandler`, `modalHandler` qui traitent les `customId` par chaînes conditionnelles `startsWith(...)`.
+
+4.4 FLUX DES COMMANDES PAR PRÉFIXE (src/events/messageCreate.js)
+1. Analyse du message : ignore les bots et les messages sans contenu.
+2. Sécurité immédiate :
+   - Vérification Honeypot : Si le message est posté dans un salon configuré comme piège, suppression instantanée, notification MP et expulsion immédiate du membre.
+   - Anti-Mass-Mention : Analyse du total des pings (users + roles + everyone). Si la limite est dépassée, suppression du message, avertissement et timeout de 10 minutes.
+   - Anti-Spam de doublons : Analyse par rapport aux 3 derniers messages envoyés dans la fenêtre de 10 secondes.
+   - Anti-Link : Détection des URL Discord / invitations externes et suppression si non autorisé.
+3. Détection de commande :
+   - Vérifie si le message commence par le préfixe serveur configuré (défaut `+`) ou mentionne le bot.
+   - `src/prefixCommands/index.js` résout la commande ou ses alias.
+   - Vérification de permission via `hasCommandPermission()`.
+   - Exécution de `command.execute(message, args, client)`.
+4. Enregistrement des statistiques : Appel asynchrone de `recordMessageActivity()` pour consigner le message du membre dans `member_stats_daily`.
+
+4.5 GESTION DES ERREURS ET RECONNEXION
+- Erreurs non gérées : `src/utils/antiCrash.js` capture `uncaughtException` et `unhandledRejection`, enregistre la stack trace complète dans les logs sécurisés et empêche le crash du runtime.
+- Résilience Gateway : Le module `src/utils/networkWatcher.js` écoute les états WebSocket de Discord.js (`disconnect`, `reconnecting`, `resumed`) et effectue des tests de connectivité DNS réguliers. En cas de coupure de longue durée, il ordonne une reconnexion propre sans bloquer les autres instances du processus.
+- Erreurs d'interaction Discord (Code 10062 "Unknown interaction") :
+  * Traité en amont grâce au paramètre `defer` de `ComponentRouter` qui acquitte l'interaction avant l'expiration des 3000 ms imposées par Discord.
+  * Dans les anciens modules, les erreurs 10062 sont interceptées et ignorées sans faire planter l'application.
+
+
+================================================================================
+5. DONNÉES ET ÉTAT (STATE MANAGEMENT)
+================================================================================
+
+Le bot utilise une architecture de données hybride à trois niveaux :
+1. Mémoire Vive (RAM L1) : Caches d'accès instantané pour paramètres de guilde, cooldowns anti-spam et salons temporaires volatils.
+2. SQLite (better-sqlite3) : Stockage local rapide pour les données spécifiques à l'instance (abonnements, règlements et auto-rôles).
+3. MySQL / MariaDB (mysql2/promise) : Base relationnelle centralisée pour la persistance globale, partagée avec d'éventuels serveurs web externes (PHP / Express).
+
+--------------------------------------------------------------------------------
+5.1 STRUCTURES EN MÉMOIRE VIVE (src/shared.js & utils)
+--------------------------------------------------------------------------------
+- `shared.tempVoiceChannels` (Map) :
+  Clé : `channelId` (ID salon vocal) -> Valeur : `{ ownerId, createdAt, userLimit, isLocked, isHidden, conferenceMode, whitelistedUsers: Set, blacklistedUsers: Set }`.
+- `shared.ticketPendingForms` (Map) :
+  Sessions temporaires de remplissage des formulaires préalables à la création d'un ticket.
+- `shared.botMutedUsers` (Set) :
+  IDs des utilisateurs réduits au silence par le bot (lors du Mode Conférence dans un salon vocal temporaire), pour restauration automatique du micro dès la sortie du salon.
+- `guildSettingsCache` (Map) :
+  Cache L1 indexé par `guildId` contenant l'intégralité du template JSON du serveur (`settings`, `categories`, `roles`, `channels`).
+
+--------------------------------------------------------------------------------
+5.2 SCHÉMA SQLITE (data/subscriptions.db & data/autoroles.db)
+--------------------------------------------------------------------------------
+
+Table : subscriptions (subscriptions.db)
+- `id` : INTEGER PRIMARY KEY AUTOINCREMENT
+- `discord_id` : TEXT NOT NULL (Identifiant Discord de l'utilisateur)
+- `role_id` : TEXT NOT NULL (ID du rôle Discord associé au plan souscrit)
+- `start_date` : DATETIME NOT NULL (Date de début de validité en format ISO)
+- `end_date` : DATETIME NOT NULL (Date d'expiration)
+- `active` : INTEGER DEFAULT 1 (1 = en cours, 0 = expiré ou révoqué)
+
+Table : interactive_autoroles (autoroles.db & miroir MySQL)
+- `id` : INTEGER PRIMARY KEY AUTOINCREMENT
+- `guild_id` : TEXT NOT NULL
+- `channel_id` : TEXT NOT NULL
+- `message_id` : TEXT DEFAULT NULL
+- `title` : TEXT DEFAULT NULL
+- `description` : TEXT DEFAULT NULL
+- `color` : TEXT DEFAULT '#5865F2'
+- `is_plain_text` : INTEGER DEFAULT 0
+- `interaction_type` : TEXT NOT NULL DEFAULT 'buttons' (buttons, select, rules)
+- `options_json` : TEXT NOT NULL (Tableau JSON des rôles et labels configurés)
+- `created_at` : DATETIME DEFAULT CURRENT_TIMESTAMP
+- `updated_at` : DATETIME DEFAULT CURRENT_TIMESTAMP
+
+--------------------------------------------------------------------------------
+5.3 SCHÉMA MYSQL / MARIADB (src/data/db.js)
+--------------------------------------------------------------------------------
+
+1. Table `guild_settings` :
+   - `bot_id` VARCHAR(30) NOT NULL DEFAULT ''
+   - `guild_id` VARCHAR(30) NOT NULL
+   - `template_content` LONGTEXT NOT NULL (Structure JSON complète : antinuke, tickets, vocaux, salons)
+   - `subscription_level` VARCHAR(20) DEFAULT 'free' ('free', 'premium', 'gold')
+   - `subscription_expires_at` DATETIME NULL
+   - `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+   - PRIMARY KEY (bot_id, guild_id)
+
+2. Table `custom_permissions` (Permissions dynamiques hiérarchiques) :
+   - `guild_id` VARCHAR(30) NOT NULL
+   - `level_id` VARCHAR(50) NOT NULL (ex: 'lvl_helper', 'lvl_modo_chat', 'lvl_admin')
+   - `level_name` VARCHAR(100) NOT NULL (Nom d'affichage du niveau)
+   - `priority` INT NOT NULL DEFAULT 0 (Indice hiérarchique : 10, 25, 50, 100...)
+   - `role_ids` JSON (Tableau des IDs de rôles Discord rattachés à ce palier)
+   - `allowed_commands` JSON (Tableau des noms de commandes autorisées ou ['*'])
+   - `denied_commands` JSON (Tableau des commandes explicitement refusées)
+   - PRIMARY KEY (guild_id, level_id)
+   - INDEX idx_guild_priority (guild_id, priority)
+
+3. Table `tickets` :
+   - `bot_id` VARCHAR(30) NOT NULL DEFAULT ''
+   - `channel_id` VARCHAR(30) NOT NULL (ID du salon Discord créé pour le ticket)
+   - `owner_id` VARCHAR(30) NOT NULL (ID du créateur du ticket)
+   - `category` VARCHAR(100) NOT NULL (Clé ou nom de la catégorie de ticket)
+   - `is_closed` TINYINT(1) DEFAULT 0
+   - `claimed_by` VARCHAR(30) DEFAULT NULL (ID du membre du staff ayant pris en charge le ticket)
+   - `claimed_at` BIGINT DEFAULT NULL (Timestamp millisecondes de prise en charge)
+   - `mirror_channel_id` VARCHAR(30) DEFAULT NULL (ID du salon miroir pour consultation staff)
+   - `created_at` BIGINT NOT NULL (Timestamp millisecondes de création)
+   - PRIMARY KEY (bot_id, channel_id)
+
+4. Table `user_templates` :
+   - `bot_id` VARCHAR(30) NOT NULL DEFAULT ''
+   - `user_id` VARCHAR(30) NOT NULL (Créateur du template)
+   - `template_id` INT NOT NULL (Identifiant numérique séquentiel par utilisateur)
+   - `template_name` VARCHAR(255) NOT NULL (Nom du fichier de template avec .json)
+   - `content` LONGTEXT NOT NULL (Contenu brut du JSON sérialisé)
+   - `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+   - PRIMARY KEY (bot_id, user_id, template_id)
+
+5. Table `temp_voice_presets` :
+   - `bot_id` VARCHAR(30) NOT NULL
+   - `guild_id` VARCHAR(30) NOT NULL
+   - `user_id` VARCHAR(30) NOT NULL
+   - `preset_id` INT NOT NULL
+   - `preset_name` VARCHAR(100) DEFAULT NULL
+   - `channel_name` VARCHAR(255) DEFAULT NULL
+   - `user_limit` INT DEFAULT 0
+   - `locked` TINYINT(1) DEFAULT 0
+   - `hidden` TINYINT(1) DEFAULT 0
+   - `bitrate` INT DEFAULT 64000
+   - `rtc_region` VARCHAR(50) DEFAULT 'auto'
+   - `is_default` TINYINT(1) DEFAULT 0
+   - `whitelist` TEXT DEFAULT NULL (JSON des IDs autorisés)
+   - PRIMARY KEY (bot_id, guild_id, user_id, preset_id)
+
+6. Table `temp_active_channels` :
+   - `bot_id` VARCHAR(30) NOT NULL
+   - `guild_id` VARCHAR(30) NOT NULL
+   - `channel_id` VARCHAR(30) NOT NULL
+   - `owner_id` VARCHAR(30) NOT NULL
+   - `panel_message_id` VARCHAR(30) DEFAULT NULL
+   - PRIMARY KEY (bot_id, guild_id, channel_id)
+
+7. Table `guild_sanctions` :
+   - `id` INT AUTO_INCREMENT PRIMARY KEY
+   - `bot_id` VARCHAR(30) NOT NULL
+   - `guild_id` VARCHAR(30) NOT NULL
+   - `target_id` VARCHAR(30) NOT NULL
+   - `target_tag` VARCHAR(100) DEFAULT NULL
+   - `moderator_id` VARCHAR(30) NOT NULL
+   - `moderator_tag` VARCHAR(100) DEFAULT NULL
+   - `type` VARCHAR(20) NOT NULL (ban, kick, mute, warn, timeout)
+   - `reason` TEXT NOT NULL
+   - `duration` VARCHAR(50) DEFAULT NULL
+   - `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+8. Table `member_stats_daily` :
+   - `guild_id` VARCHAR(32) NOT NULL
+   - `user_id` VARCHAR(32) NOT NULL
+   - `channel_id` VARCHAR(32) NOT NULL
+   - `log_date` DATE NOT NULL
+   - `message_count` INT UNSIGNED DEFAULT 0
+   - `voice_seconds` INT UNSIGNED DEFAULT 0
+   - PRIMARY KEY (guild_id, user_id, channel_id, log_date)
+
+9. Tables `guild_grades` & `guild_grade_roles` :
+   - `guild_grades` : `id`, `guild_id`, `grade_key`, `name`, `master_role_id`
+   - `guild_grade_roles` : `id`, `grade_id` (FK), `role_id`
+
+10. Table `guild_antiraid_config` (Anti-Raid & Défense Active V2) :
+   - `bot_id` VARCHAR(30) NOT NULL DEFAULT ''
+   - `guild_id` VARCHAR(30) NOT NULL
+   - `enabled` TINYINT(1) DEFAULT 1
+   - `join_raid_enabled` TINYINT(1) DEFAULT 1 (Protection des arrivées)
+   - `join_max_count` INT DEFAULT 6
+   - `join_window_sec` INT DEFAULT 10
+   - `join_action` VARCHAR(20) DEFAULT 'kick' ('kick', 'ban', 'quarantine', 'timeout')
+   - `auto_pause_invites` TINYINT(1) DEFAULT 1 (Pause native des invitations)
+   - `pause_duration_min` INT DEFAULT 30
+   - `auto_elevate_verification` TINYINT(1) DEFAULT 0 (Élévation en VeryHigh)
+   - `min_account_age_days` INT DEFAULT 3 (Filtre âge du compte)
+   - `block_default_avatar` TINYINT(1) DEFAULT 0 (Blocage comptes sans avatar)
+   - `block_invite_username` TINYINT(1) DEFAULT 1 (Anti-pub dans le pseudo)
+   - `similar_name_detection` TINYINT(1) DEFAULT 1 (Similarité de pseudos par lot)
+   - `suspicious_action` VARCHAR(20) DEFAULT 'captcha'
+   - `captcha_mode` VARCHAR(20) DEFAULT 'smart' ('off', 'smart', 'always')
+   - `captcha_timeout_sec` INT DEFAULT 180
+   - `quarantine_role_id` VARCHAR(30) DEFAULT NULL
+   - `verified_role_id` VARCHAR(30) DEFAULT NULL
+   - `captcha_channel_id` VARCHAR(30) DEFAULT NULL
+   - `antispam_enabled` TINYINT(1) DEFAULT 1
+   - `max_msgs_window` INT DEFAULT 5 (Vélocité max)
+   - `msgs_window_sec` INT DEFAULT 4
+   - `max_cross_channels` INT DEFAULT 3 (Multi-salons)
+   - `similarity_percent` INT DEFAULT 85 (Similarité Dice)
+   - `max_emojis` INT DEFAULT 12
+   - `max_lines` INT DEFAULT 25
+   - `voice_antihop_enabled` TINYINT(1) DEFAULT 1
+   - `voice_max_hops` INT DEFAULT 5 (Anti-hop vocal / 10s)
+   - `antinuke_enabled` TINYINT(1) DEFAULT 1
+   - `antinuke_action` VARCHAR(30) DEFAULT 'strip_roles' ('strip_roles', 'ban', 'kick')
+   - `auto_restore_channels` TINYINT(1) DEFAULT 1 (Auto-Heal salons)
+   - `auto_restore_roles` TINYINT(1) DEFAULT 1 (Auto-Heal rôles)
+   - `emergency_slowmode_sec` INT DEFAULT 15
+   - `alert_channel_id` VARCHAR(30) DEFAULT NULL
+   - `whitelisted_users` JSON DEFAULT NULL
+   - `whitelisted_roles` JSON DEFAULT NULL
+   - PRIMARY KEY (`bot_id`, `guild_id`)
+
+--------------------------------------------------------------------------------
+5.4 FICHIERS JSON DE PERSISTANCE
+--------------------------------------------------------------------------------
+- `json/config.json` : Configuration globale par défaut (préfixe, textes des tickets).
+- `json/features.json` : Matrice booléenne de tous les sous-systèmes du bot.
+- `json/lifetime_grants.json` : Attributions d'abonnements à vie ou temporaires sans passer par Sellauth.
+
+
+================================================================================
+6. ANALYSE DÉTAILLÉE FICHIER PAR FICHIER
+================================================================================
+
+--------------------------------------------------------------------------------
+FICHIER : index.js
+--------------------------------------------------------------------------------
+- Rôle : Point d'entrée de l'application Node.js. Exécute la séquence d'amorçage ordonnée, initialise les sous-systèmes et gère le cycle de vie multi-instances.
+- Fonctions exportées :
+  * Aucune (script autonome exécutant la fonction `bootstrap()`).
+- Snippet critique :
+```javascript
+for (let i = 0; i < config.tokens.length; i++) {
+  const token = config.tokens[i];
+  const client = createClient();
+  activeClients.push(client);
+  client.token = token;
+
+  if (registerEvents) registerEvents(client);
+  if (loadCommands)   loadCommands(client);
+
+  startDesignerJob(client);
+  startStatChannelsCron(client);
+  startSubscriptionCron(client);
+
+  await client.login(token);
+  await onClientReady(client);
+}
+```
+
+--------------------------------------------------------------------------------
+FICHIER : src/client.js
+--------------------------------------------------------------------------------
+- Rôle : Usine d'instanciation du client Discord.js avec les intents privilégiés et partials requis.
+- Fonctions exportées :
+  * `createClient()` : Retourne une nouvelle instance de `discord.js.Client` configurée avec `Guilds`, `GuildMembers`, `GuildVoiceStates`, `GuildMessages`, `MessageContent`, `GuildModeration`, `GuildPresences` et `Partials.GuildMember`. Attache un listener d'erreur global et de débogage Gateway.
+
+--------------------------------------------------------------------------------
+FICHIER : src/config/index.js
+--------------------------------------------------------------------------------
+- Rôle : Centralisation de la configuration environnementale (`.env`) et des paramètres du fichier `json/config.json`.
+- Fonctions exportées :
+  * `get(key)` : Récupère une valeur de configuration.
+  * `set(key, value)` : Met à jour une valeur dans `config.json`.
+  * `getAll()` / `getConfig()` : Retourne l'objet complet de configuration.
+  * `tokens` : Tableau des tokens Discord parsés depuis `process.env.DISCORD_TOKENS`.
+  * `clientId`, `serverId`, `dbHost`, `dbUser`, `dbPassword`, `dbName`.
+
+--------------------------------------------------------------------------------
+FICHIER : src/config/features.js
+--------------------------------------------------------------------------------
+- Rôle : Gestionnaire de Feature Flags. Lit `json/features.json` et permet d'activer ou désactiver dynamiquement des modules sans modifier le code.
+- Fonctions exportées :
+  * `isEnabled(featurePath)` : Vérifie si un flag (ex: `'system.antiCrash'`, `'server.webhookServer'`) est activé (booléen).
+  * `printTree()` : Affiche l'arborescence des fonctionnalités activées/désactivées au démarrage.
+
+--------------------------------------------------------------------------------
+FICHIER : src/core/router/ComponentRouter.js
+--------------------------------------------------------------------------------
+- Rôle : Routeur déclaratif pour interactions de composants Discord (Boutons, Menus, Modales). Normalise les IDs structurés `feature:action[:target...]`.
+- Fonctions et Méthodes de classe :
+  * `register(pattern, options, handler)` : Enregistre une route avec gestion de permissions natives (`options.permission`) et defer automatique (`options.defer: 'reply-ephemeral' | 'update'`).
+  * `handle(interaction, client)` : Évalue les routes enregistrées, applique les guards de permission, prévient le timeout 10062 via defer et appelle le handler. Retourne `true` si l'interaction a été traitée, `false` sinon.
+- Snippet critique :
+```javascript
+// Acquittement préventif anti-timeout (Code 10062)
+if (route.defer && !interaction.deferred && !interaction.replied) {
+  if (route.defer === 'reply-ephemeral') {
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+  } else if (route.defer === 'update') {
+    await interaction.deferUpdate();
+  }
+}
+await route.handler(interaction, client, context);
+```
+
+--------------------------------------------------------------------------------
+FICHIER : src/data/db.js
+--------------------------------------------------------------------------------
+- Rôle : Gestionnaire de pool MySQL/MariaDB (`mysql2/promise`) et script DDL d'auto-création des tables SQL lors du bootstrap.
+- Fonctions exportées :
+  * `pool.initDatabase()` : Teste la connexion et exécute les requêtes `CREATE TABLE IF NOT EXISTS` pour les 10 tables du schéma.
+  * Exporte l'objet `pool` prêt pour l'exécution de requêtes préparées `pool.query(sql, params)`.
+
+--------------------------------------------------------------------------------
+FICHIER : src/data/subscriptionsDb.js
+--------------------------------------------------------------------------------
+- Rôle : DAO SQLite (`better-sqlite3`) gérant la table locale des abonnements Sellauth.
+- Fonctions exportées :
+  * `initSubscriptionsDb()` : Crée la table `subscriptions` si inexistante.
+  * `addSubscription(discordId, roleId, startDate, endDate)` : Enregistre un nouvel abonnement actif.
+  * `getExpiredSubscriptions()` : Récupère les abonnements expirés (`active = 1 AND end_date <= NOW()`).
+  * `getActiveSubscription(discordId, roleId)` : Vérifie l'existence d'un abonnement encore valide.
+  * `markAsInactive(id)` : Désactive un abonnement (`active = 0`).
+
+--------------------------------------------------------------------------------
+FICHIER : src/events/interactionCreate.js
+--------------------------------------------------------------------------------
+- Rôle : Récepteur central de toutes les interactions Discord. Applique le rate-limiting anti-spam en RAM et délègue au ComponentRouter moderne puis aux handlers legacy.
+- Fonctions exportées :
+  * `registerInteractionCreateEvent(client)` : Attache l'écouteur `interactionCreate` à l'instance client.
+
+--------------------------------------------------------------------------------
+FICHIER : src/events/voiceStateUpdate.js
+--------------------------------------------------------------------------------
+- Rôle : Cœur de la gestion des salons vocaux temporaires (TempVoice), vocaux de rôle et du tracking de temps vocal.
+- Logique détaillée :
+  1. Si un utilisateur rejoint un salon désigné comme générateur vocal (`behavior === 'temp_voice'`), le bot crée un salon vocal éphémère avec les permissions appropriées, y transfère le membre et publie l'embed interactif de contrôle.
+  2. Si le dernier utilisateur quitte un salon temporaire, le bot supprime immédiatement le salon et nettoie les entrées en mémoire vive et dans la table MySQL `temp_active_channels`.
+  3. Restaure automatiquement le micro d'un utilisateur quittant un salon où le "Mode Conférence" avait été activé.
+
+--------------------------------------------------------------------------------
+FICHIER : src/events/antiNuke.js
+--------------------------------------------------------------------------------
+- Rôle : Système de surveillance proactif écoutant les suppressions/créations de rôles, de salons, les expulsions, bannissements et ajouts de bots non autorisés.
+- Fonctions exportées :
+  * `registerAntiNukeEvents(client)` : Attache les écouteurs pour `guildBanAdd`, `guildMemberRemove`, `channelCreate`, `channelDelete`, `roleCreate`, `roleDelete`, etc. Compare les fréquences dans `antiNukeTracker.js` et révoque les rôles ou bannit le responsable si les seuils sont franchis.
+
+--------------------------------------------------------------------------------
+FICHIER : src/features/honeypot/honeypot.service.js
+--------------------------------------------------------------------------------
+- Rôle : Pot de miel anti-hack. Détecte les messages envoyés dans les salons configurés comme pièges. Supprime le message, envoie un avertissement en message privé et expulse immédiatement le compte auteur. Gère un auto-clear périodique garantissant que seul l'embed officiel de garde subsiste.
+- Fonctions exportées :
+  * `handleHoneypotMessage(message)` : Traite l'infraction et applique l'expulsion immédiate.
+  * `autoClearHoneypotChannel(channel, client)` : Purge tous les messages indésirables du salon.
+  * `autoClearAllHoneypots(client)` : Déclenche la purge sur l'ensemble des serveurs du bot.
+
+--------------------------------------------------------------------------------
+FICHIER : src/features/stats/stats.service.js & stats.canvas.js
+--------------------------------------------------------------------------------
+- Rôle : Suivi statistique de l'activité des membres (messages envoyés et temps passé en vocal) stocké dans `member_stats_daily`. Moteur graphique générant des cartes de statistiques haute résolution via `@napi-rs/canvas`.
+- Fonctions exportées :
+  * `recordMessageActivity(guildId, userId, channelId)` : Incrémente le compteur journalier de messages.
+  * `recordVoiceActivity(guildId, userId, channelId, seconds)` : Cumule le temps vocal quotidien.
+  * `getUserStats(guild, user)` : Agrège les totaux 1d, 7d, 14d et classements.
+  * `generateUserStatsCard(data)` : Produit le buffer PNG de la carte statistique.
+
+--------------------------------------------------------------------------------
+FICHIER : src/features/tickets/index.js
+--------------------------------------------------------------------------------
+- Rôle : Module central des tickets V2. Déclare les routes de cycle de vie et d'administration dans le `ComponentRouter` et expose les générateurs d'UI.
+- Fonctions exportées :
+  * `generatePublicTicketPanel()` : Génère l'embed et les boutons publics d'ouverture de ticket.
+  * `handleTicketCreation(interaction)` : Vérifie les quotas par utilisateur et crée le salon privé.
+  * `handleTicketClose(interaction)` : Ferme et archive le ticket.
+  * `handleTicketClaim(interaction)` : Assigne le ticket à un membre du staff.
+
+--------------------------------------------------------------------------------
+FICHIER : src/commands/permissions.js
+--------------------------------------------------------------------------------
+- Rôle : Gestionnaire interactif complet des niveaux de permissions personnalisés (`custom_permissions`).
+- Fonctions exportées :
+  * `getPermsFromDB(guildId)` : Récupère les niveaux hiérarchiques ordonnés par priorité descendante.
+  * `generateMainMenu(guild, levels)` : Génère l'interface de gestion Discord avec sélection de niveau.
+  * `handlePermissionsInteraction(interaction)` : Traite les modales d'ajout, boutons de suppression et menus déroulants d'attribution de rôles et de commandes autorisées/refusées.
+
+--------------------------------------------------------------------------------
+FICHIER : src/commands/template/exportHelper.js & loadHelper.js
+--------------------------------------------------------------------------------
+- Rôle :
+  * `exportHelper.js` : Parcourt l'intégralité d'un serveur Discord (catégories, salons, permissions overwrites, rôles) et sérialise la structure en un document JSON prêt pour la sauvegarde.
+  * `loadHelper.js` : Lit un fichier JSON de template et reconstruit fidèlement toute l'arborescence du serveur en appliquant les quotas définis par le plan d'abonnement.
+
+--------------------------------------------------------------------------------
+FICHIER : src/server/webhook.js
+--------------------------------------------------------------------------------
+- Rôle : Serveur Express recevant les événements webhook de la plateforme Sellauth sur `/webhook/sellauth`.
+- Sécurité critique : Valide la signature cryptographique du header `x-sellauth-signature` par rapport au corps brut (`rawBody`) via HMAC-SHA256 (`crypto.timingSafeEqual`) avant de parser le JSON. Mappe les produits achetés aux rôles `ROLE_PREMIUM` ou `ROLE_GOLD` et alimente `data/subscriptions.db`.
+
+--------------------------------------------------------------------------------
+FICHIER : src/server/dashboardApi.js
+--------------------------------------------------------------------------------
+- Rôle : Serveur Express de contrôle local (Port 4000) dédié au CLI Go `sentinel-manager`.
+- Routes principales :
+  * `GET /status` : Retourne la liste des bots connectés, leur ping, temps de fonctionnement et nombre de serveurs.
+  * `POST /add-bot` : Accepte un nouveau token Discord, valide son format par expression régulière stricte (anti-injection CRLF), instancie dynamiquement un nouveau `Client`, attache tous les événements et jobs, et le connecte à chaud sans redémarrer le processus.
+
+--------------------------------------------------------------------------------
+FICHIER : src/jobs/subscriptionCron.js
+--------------------------------------------------------------------------------
+- Rôle : Tâche planifiée (`node-cron`) exécutée toutes les minutes (`* * * * *`). Interroge SQLite pour détecter les abonnements échus. Vérifie si l'utilisateur possède un Lifetime Grant ou un abonnement renouvelé. Si l'abonnement est réellement expiré, retire le rôle Discord, envoie une notification en MP et marque l'entrée comme inactive dans SQLite.
+
+--------------------------------------------------------------------------------
+FICHIER : src/utils/hierarchyCheck.js
+--------------------------------------------------------------------------------
+- Rôle : Vérificateur de priorité hiérarchique.
+- Fonctions exportées :
+  * `getMemberPriority(member)` : Calcule la priorité numérique d'un membre (Owner et Administrateurs Discord = `Infinity`, sinon priorité maximale issue de ses rôles dans `custom_permissions`).
+  * `canTargetMember(moderator, target)` : Renvoie `true` uniquement si la priorité du modérateur est strictement supérieure à celle de la cible.
+
+
+================================================================================
+7. CONFIGURATION ET ENVIRONNEMENT (SANS SECRETS)
+================================================================================
+
+Toutes les variables d'environnement suivantes sont lues depuis le fichier `.env` à la racine :
+
+1. IDENTIFIANTS DISCORD & INSTANCES :
+- `DISCORD_TOKENS` : Liste de tokens de bots Discord séparés par des virgules (ex: "token1, token2"). Permet d'exécuter plusieurs bots au sein du même processus.
+  Valeur : <MASQUÉ>
+- `CLIENT_ID` : Identifiant client Discord de l'application principale.
+  Valeur : <MASQUÉ>
+- `SERVER_ID` : ID du serveur Discord principal (utilisé pour la purge des commandes locales et la gestion des abonnements Sellauth).
+  Valeur : <MASQUÉ>
+- `DEPLOY_SLASH` : Booléen ("true" ou "false"). Si activé, redéploie automatiquement les commandes slash globales à chaque démarrage du bot.
+
+2. BASE DE DONNÉES MYSQL / MARIADB :
+- `DB_HOST` : Adresse IP ou nom d'hôte du serveur de base de données MySQL.
+  Valeur : <MASQUÉ>
+- `DB_USER` : Nom de l'utilisateur de la base de données.
+  Valeur : <MASQUÉ>
+- `DB_PASSWORD` : Mot de passe de connexion à la base de données.
+  Valeur : <MASQUÉ>
+- `DB_NAME` : Nom de la base de données (ex: "gayrs_umbra" ou "sentinel").
+  Valeur : <MASQUÉ>
+
+3. MONÉTISATION & ABONNEMENTS SELLAUTH :
+- `SELLAUTH_SECRET` : Clé secrète de signature Webhook fournie par Sellauth pour la vérification HMAC-SHA256.
+  Valeur : <MASQUÉ>
+- `SELLAUTH_PRODUCT_PREMIUM` : Identifiant du produit Sellauth correspondant à l'abonnement Premium.
+  Valeur : <MASQUÉ>
+- `SELLAUTH_PRODUCT_GOLD` : Identifiant du produit Sellauth correspondant à l'abonnement Gold.
+  Valeur : <MASQUÉ>
+- `ROLE_FREE` : ID du rôle Discord attribué par défaut aux utilisateurs sur le plan Free.
+  Valeur : <MASQUÉ>
+- `ROLE_PREMIUM` : ID du rôle Discord attribué aux utilisateurs ayant souscrit un abonnement Premium.
+  Valeur : <MASQUÉ>
+- `ROLE_GOLD` : ID du rôle Discord attribué aux utilisateurs ayant souscrit un abonnement Gold.
+  Valeur : <MASQUÉ>
+
+4. SALONS SPÉCIFIQUES & LOGS :
+- `BIENVENUE_CHANNEL` : ID du salon Discord destiné à recevoir les bannières Canvas d'accueil des nouveaux membres.
+  Valeur : <MASQUÉ>
+- `DEPART_CHANNEL` : ID du salon destiné aux messages de départ de membres.
+  Valeur : <MASQUÉ>
+- `CLEAR_CHANEL` : ID du salon utilisé pour consigner les purges de messages.
+  Valeur : <MASQUÉ>
+- `SUPPORT_URL` : Lien d'invitation vers le serveur support en cas d'expulsion Honeypot.
+
+5. SÉCURITÉ DES LOGS & SYNCHRONISATION SFTP :
+- `LOG_SECRET` : Clé secrète utilisée pour signer chaque ligne de journalisation système via HMAC SHA-256.
+  Valeur : <MASQUÉ>
+- `LOG_REMOTE_PATH` : Chemin absolu sur le serveur distant où déposer le fichier de logs consolidé (ex: "/home/user/logs/all_logs.log").
+  Valeur : <MASQUÉ>
+- `LOG_SSH_HOST` : Adresse IP du serveur distant pour la synchronisation SFTP des logs.
+  Valeur : <MASQUÉ>
+- `LOG_SSH_PORT` : Port SSH du serveur distant (défaut: 22).
+  Valeur : <MASQUÉ>
+- `LOG_SSH_USER` : Nom de l'utilisateur SSH distant.
+  Valeur : <MASQUÉ>
+- `LOG_SSH_KEY_PATH` : Chemin absolu vers la clé privée SSH (.pem ou .id_rsa) pour l'authentification SFTP.
+  Valeur : <MASQUÉ>
+
+6. API DASHBOARD LOCALE :
+- `PORT` : Port d'écoute du serveur Webhook Sellauth (défaut: 3000).
+- `DASHBOARD_API_KEY` : Clé API optionnelle requise pour authentifier les requêtes du CLI Manager sur le port 4000.
+  Valeur : <MASQUÉ>
+- `USER_ARCHIVE_DIR` : Dossier optionnel personnalisé de destination pour l'archivage local des profils Discord.
+
+
+================================================================================
+8. ÉTAT ACTUEL ET POINTS D'ATTENTION
+================================================================================
+
+8.1 FONCTIONNALITÉS COMPLÈTES ET OPÉRATIONNELLES
+- Multi-instances dynamique via `DISCORD_TOKENS` et API locale `/add-bot`.
+- Système Anti-Raid & Défense Active V2 :
+  * Protection arrivées (Anti-Join Raid) avec pause native automatique des invitations et élévation de sécurité.
+  * Captcha visuel stylisé (@napi-rs/canvas) avec mise en quarantaine, validation interactive et timeout d'expulsion.
+  * Anti-Spam comportemental textuel (vélocité, flood multi-salons, similarité Dice, abus d'emojis/lignes) et Anti-Hop vocal.
+  * Anti-Nuke V2 haute performance sur flux WebSocket natif (`GuildAuditLogEntryCreate`, 0 requête REST) et Auto-Heal (restauration instantanée des salons et rôles supprimés).
+  * Panneau de crise interactif (vague de bans, confinement/lockdown, pause d'invitations).
+  * Hub d'administration complet à 5 onglets dans `/botconfig` sur `ComponentRouter`.
+- Honeypot automatisé avec expulsion immédiate et auto-clear toutes les 10 minutes.
+- Système de permissions dynamiques (`custom_permissions`) avec priorité hiérarchique et protection contre le ciblage.
+- Salons vocaux temporaires (TempVoice) avec panneau interactif complet (verrouillage, conférence, bitrate, presets MySQL).
+- Tickets V2 avec CGU, modals de renseignements, claim, renommage et permissions privées.
+- Webhook Sellauth HMAC-SHA256 et cron d'expiration des abonnements avec protection des Lifetime Grants.
+- Cartes graphiques Canvas de bienvenue et statistiques membres/serveur.
+- Commandes textuelles préfixées (+) complètes avec gestionnaire de mémoire vive pour le Snipe.
+- Synchronisation périodique des journaux vers un serveur distant via SFTP (SSH2).
+
+8.2 POINTS D'ATTENTION, DETTES TECHNIQUES & BUGS DÉTECTÉS DANS LE CODE ACTUEL
+
+1. Bug dans le script standalone `deploy-commands.js` :
+   - À la ligne 13 : `if (!config.token || !config.clientId)`.
+   - Or, `src/config/index.js` exporte `tokens` (au pluriel, tableau issu de `DISCORD_TOKENS`). La propriété `config.token` est donc `undefined`.
+   - Conséquence : Si un administrateur exécute `npm run deploy` (`node deploy-commands.js`), le script plante immédiatement avec `❌ Erreur : DISCORD_TOKEN ou CLIENT_ID manquant`.
+   - Solution recommandée : Mettre à jour `deploy-commands.js` pour utiliser `config.tokens[0]` ou utiliser la fonction `deployCommands` de `src/utils/deployCommands.js`.
+
+2. Bug dans le script standalone `updatePanels.js` :
+   - À la ligne 9 : `const client = require('./src/client');`.
+   - Ligne 18 : `client.once('ready', async () => ...)`.
+   - Or, `src/client.js` exporte `{ createClient }` et non une instance instanciée de `Client`.
+   - Conséquence : L'exécution de `node updatePanels.js` échoue avec une exception de type `TypeError: client.once is not a function`.
+   - Solution recommandée : Remplacer par `const { createClient } = require('./src/client'); const client = createClient(); client.login(config.tokens[0]);`.
+
+3. Migration en cours vers le `ComponentRouter` :
+   - Le `ComponentRouter` moderne (`src/core/router/ComponentRouter.js`) a été implémenté pour résoudre élégamment les timeouts 10062 de Discord et vérifier les permissions de manière centralisée.
+   - Les modules `features/tickets` et `features/antiraid` (Anti-Raid V2, Captcha, Panneau de Crise, onglets botconfig) sont 100% montés sur ce routeur. Les modules historiques `tempVoice`, `permissions`, `recrutement` et `template` passent encore par le fallback des anciens fichiers `button.js`, `selectMenu.js` et `modal.js`.
+
+4. Optimisation du Rate-Limit Discord sur les Audit Logs :
+   - L'ancien écouteur `antiNuke.js` déclenchait des appels répétés `fetchAuditLogs({ limit: 5 })`.
+   - La V2 a résolu ce goulot d'étranglement en basculant sur l'événement WebSocket natif `Events.GuildAuditLogEntryCreate`, éliminant 100% des appels HTTP REST superflus lors des attaques de masse.
+
+5. Coexistence hybride de SQLite et MySQL pour les Autoroles :
+   - Le fichier `src/data/autoroles.db.js` exécute des doubles écritures simultanées (une requête dans MySQL si le pool est disponible, et une requête dans SQLite `autoroles.db`).
+   - Bien que cela apporte une redondance locale, cela crée un risque de désynchronisation des identifiants (`insertedId`) entre la base locale et le serveur MySQL distant si l'un des deux échoue temporairement.
+
+6. Mémoire vive volatile (shared.js) :
+   - Les états de Mode Conférence (`shared.botMutedUsers`) et les sessions de formulaires de tickets (`shared.ticketPendingForms`) sont stockés uniquement en mémoire vive Node.js. En cas de redémarrage ou de crash inattendu, ces états sont perdus.
+================================================================================
+FIN DU DOCUMENT DE CONTEXTE TECHNIQUE
+================================================================================

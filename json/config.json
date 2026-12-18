@@ -1,0 +1,15 @@
+{
+  "prefix": "*",
+  "ticketCategories": {},
+  "ticketSettings": {
+    "panelTitle": "Support",
+    "panelDescription": "Cliquez sur le bouton ci-dessous pour ouvrir un ticket.",
+    "buttonLabel": "Ouvrir un ticket",
+    "maxTickets": 2,
+    "globalCategory": "",
+    "closeCategory": "",
+    "ticketWelcomeTitle": "Bienvenue dans votre ticket",
+    "ticketWelcomeMessage": "Un membre de notre équipe va s'occuper de vous d'ici peu. N'hésitez pas à décrire votre demande."
+  },
+  "autoroleEnabled": false
+}

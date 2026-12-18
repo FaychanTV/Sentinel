@@ -1,0 +1,235 @@
+{
+  "serverName": "8s & 4vs4 Competitive",
+  "commandes_aide": "```\nCommandes Serveur 8s :\n- /template : Gestion et déploiement du serveur\n- /ticket   : Panneau de gestion des tickets et plaintes\n- /botconfig: Configuration de la sécurité et des logs\n```",
+  "settings": {
+    "auto_role": {
+      "enabled": true,
+      "default_role_key": "joueur",
+      "description": "Attribué automatiquement aux nouveaux joueurs à leur arrivée."
+    }
+  },
+  "roles": [
+    {
+      "key": "admin",
+      "name": "👑 | Administrateur",
+      "color": "#E74C3C",
+      "hoist": true,
+      "permissions": [
+        "ADMINISTRATOR"
+      ],
+      "description": "Administration globale du serveur."
+    },
+    {
+      "key": "moderateur",
+      "name": "🛡️ | Arbitre / Staff",
+      "color": "#3498DB",
+      "hoist": true,
+      "permissions": [
+        "MANAGE_CHANNELS",
+        "MANAGE_MESSAGES",
+        "MUTE_MEMBERS",
+        "DEAFEN_MEMBERS",
+        "MOVE_MEMBERS",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "VIEW_AUDIT_LOG",
+        "MODERATE_MEMBERS"
+      ],
+      "description": "Gestion des plaintes, validation des scores et modération."
+    },
+    {
+      "key": "joueur",
+      "name": "🎮 | Joueur",
+      "color": "#2ECC71",
+      "hoist": true,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "ADD_REACTIONS",
+        "EMBED_LINKS",
+        "ATTACH_FILES",
+        "CONNECT",
+        "SPEAK",
+        "STREAM",
+        "USE_VAD",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Joueur ayant accès aux files d'attente 8s et 4vs4."
+    },
+    {
+      "key": "everyone",
+      "name": "@everyone",
+      "color": "#000000",
+      "hoist": false,
+      "permissions": [
+        "VIEW_CHANNEL",
+        "SEND_MESSAGES",
+        "READ_MESSAGE_HISTORY",
+        "ADD_REACTIONS",
+        "CONNECT",
+        "SPEAK",
+        "USE_VAD",
+        "USE_APPLICATION_COMMANDS"
+      ],
+      "description": "Permissions par défaut pour tous les membres."
+    }
+  ],
+  "categories": [
+    {
+      "name": "📌・RÈGLES & INFOS",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "🗺️・map-pool",
+          "type": "text",
+          "behavior": null,
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Liste officielle des cartes et modes de jeu de la rotation."
+        },
+        {
+          "name": "🔫・armes-ga",
+          "type": "text",
+          "behavior": null,
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Règlement GA (Gentlemen's Agreement) : armes, accessoires et atouts interdits/autorisés."
+        }
+      ]
+    },
+    {
+      "name": "⚔️・MATCHS & COMPÉTITION",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "⚔️・match-4vs4",
+          "type": "text",
+          "behavior": null,
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false,
+          "description": "Salon dédié au lancement et à la recherche de matchs 4vs4."
+        },
+        {
+          "name": "🎲・match-équipe-aléatoire",
+          "type": "text",
+          "behavior": null,
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false,
+          "description": "File d'attente 8s avec création d'équipes aléatoires."
+        },
+        {
+          "name": "📊・scores",
+          "type": "text",
+          "behavior": null,
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Affichage des scores, résultats de matchs et classements."
+        }
+      ]
+    },
+    {
+      "name": "💬・COMMUNAUTÉ & SUPPORT",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "💬・discussion-générale",
+          "type": "text",
+          "behavior": null,
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": true,
+          "description": "Espace de discussion générale pour les joueurs."
+        },
+        {
+          "name": "🎫・ticket-plainte",
+          "type": "text",
+          "behavior": "ticket_channel",
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Ouvrez un ticket privé en cas de plainte, litige de score ou non-respect des GA."
+        }
+      ]
+    },
+    {
+      "name": "🔊・SALONS VOCAUX",
+      "permissions_override": {},
+      "channels": [
+        {
+          "name": "🔊・Discussion Générale",
+          "type": "voice",
+          "behavior": "create_vocale",
+          "readonly_for_everyone": false,
+          "allow_links_for_everyone": false,
+          "description": "Salon vocal de discussion générale (les vocaux de matchs 8s sont générés temporairement par le bot)."
+        }
+      ]
+    },
+    {
+      "name": "🛡️・ADMINISTRATION & LOGS",
+      "permissions_override": {
+        "everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        },
+        "moderateur": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY"
+          ]
+        },
+        "admin": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY",
+            "MANAGE_CHANNELS"
+          ]
+        }
+      },
+      "channels": [
+        {
+          "name": "⚖️・sanctions",
+          "type": "text",
+          "behavior": "sanction_panel",
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Panneau de gestion des sanctions."
+        },
+        {
+          "name": "🛡️・log-moderation",
+          "type": "text",
+          "behavior": "log_moderation",
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Historique des actions de modération."
+        },
+        {
+          "name": "💬・log-messages",
+          "type": "text",
+          "behavior": "log_messages",
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Historique de suppression et modification des messages."
+        },
+        {
+          "name": "⚙️・log-serveur",
+          "type": "text",
+          "behavior": "log_serveur",
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Historique des modifications apportées au serveur."
+        },
+        {
+          "name": "🎙️・log-vocal",
+          "type": "text",
+          "behavior": "log_vocal",
+          "readonly_for_everyone": true,
+          "allow_links_for_everyone": false,
+          "description": "Historique des connexions et créations de salons vocaux temporaires."
+        }
+      ]
+    }
+  ]
+}
